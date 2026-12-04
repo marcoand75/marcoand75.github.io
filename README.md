@@ -1,7 +1,14 @@
-# marcoand75.github.io — sito personale
+# marcoand75.github.io — sito generale
 
 Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: esperienze,
 competenze e link ai progetti pubblici su GitHub.
+
+**Sito generale (hub)**: rappresenta la persona e linka i siti di progetto.
+Ogni sito di progetto deve, a sua volta, linkare questo sito (nav + footer).
+
+**Standard di riferimento**: [`SITE_STANDARD.md`](SITE_STANDARD.md) — base di verità per
+struttura, design system, doppia lingua, componenti, immagini, SEO e tracking. Da copiare
+o referenziare in ogni nuova repo di sito.
 
 - **Home** (<https://marcoand75.github.io/>): chi sono, competenze tecniche per area, progetti riservati descritti in forma anonima, progetti in evidenza e contatti.
 - **Progetti** (<https://marcoand75.github.io/progetti.html>): tutte le repository pubbliche con descrizione, linguaggio, licenza e anno.

@@ -142,9 +142,11 @@ function toggleTheme() {
 }
 
 function menuIcon(open) {
-  return open
+  const icon = open
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  // Etichetta sempre visibile: il solo hamburger non basta a far capire che c'è un menu.
+  return icon + '<span class="menu-label">Menu</span>';
 }
 
 // The navigation is already in the HTML (Â§3.2): here we only add the mobile
@@ -201,10 +203,27 @@ function initNav() {
     };
 
     menuButton.addEventListener('click', () => {
-      setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+      const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
+      setMenu(willOpen);
+      // Gestione del focus: all'apertura il primo link, alla chiusura il bottone.
+      if (willOpen) menu.querySelector('a')?.focus({ preventScroll: true });
+      else menuButton.focus();
     });
 
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+    // Esc chiude il menu e restituisce il focus al bottone.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
+      setMenu(false);
+      menuButton.focus();
+    });
+
+    // Click fuori dall'header: il menu si chiude.
+    document.addEventListener('click', (event) => {
+      if (!menu.classList.contains('open')) return;
+      if (!event.target.closest('#site-header')) setMenu(false);
+    });
 
     const desktopQuery = window.matchMedia('(min-width: 981px)');
     desktopQuery.addEventListener('change', (event) => {
