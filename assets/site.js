@@ -149,6 +149,40 @@ function menuIcon(open) {
 
 // The navigation is already in the HTML (Â§3.2): here we only add the mobile
 // menu behaviour and the control wiring.
+// Tabs: progressive enhancement for multi-area pages. Without JS every panel
+// stays visible (the CSS hides panels only when html.js is set).
+function initTabs() {
+  const root = document.querySelector('[data-tabs]');
+  if (!root) return;
+  const buttons = [...root.querySelectorAll('.tab-btn')];
+  const panels = [...root.querySelectorAll('.tab-panel')];
+  if (!buttons.length || !panels.length) return;
+
+  const activate = (button) => {
+    const target = button.dataset.tab;
+    buttons.forEach((b) => {
+      const on = b === button;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    panels.forEach((panel) => panel.classList.toggle('active', panel.dataset.tab === target));
+  };
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => activate(button));
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      const next = (index + delta + buttons.length) % buttons.length;
+      buttons[next].focus();
+      activate(buttons[next]);
+    });
+  });
+
+  activate(buttons[0]);
+}
+
 function initNav() {
   const menuButton = document.getElementById('menuToggle');
   const menu = document.getElementById('navLinks');
@@ -462,6 +496,7 @@ function initLightbox() {
 }
 
 function init() {
+  initTabs();
   initNav();
   initCounters();
   initReveals();
