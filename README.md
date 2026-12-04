@@ -3,7 +3,7 @@
 Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: esperienze,
 competenze e link ai progetti pubblici su GitHub.
 
-- **Home** (<https://marcoand75.github.io/>): chi sono, competenze, galleria sticker, progetti in evidenza e contatti.
+- **Home** (<https://marcoand75.github.io/>): chi sono, competenze tecniche per area, progetti riservati descritti in forma anonima, progetti in evidenza e contatti.
 - **Progetti** (<https://marcoand75.github.io/progetti.html>): tutte le repository pubbliche con descrizione, linguaggio, licenza e anno.
 - **Contributi** (<https://marcoand75.github.io/contributi.html>): i fork pubblici con link ai progetti originali.
 

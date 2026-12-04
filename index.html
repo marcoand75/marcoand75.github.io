@@ -124,43 +124,113 @@
         </p>
       </div>
       <div class="panel">
-        <div class="panel-h"><b><span class="it">Competenze</span><span class="en">Skills</span></b></div>
+        <div class="panel-h"><b><span class="it">Aree di lavoro</span><span class="en">Focus areas</span></b></div>
         <div class="panel-b">
-          <div class="chips">
-            <span class="chip">ESP32-S3 / Arduino</span>
-            <span class="chip">C++</span>
-            <span class="chip">C# / .NET</span>
-            <span class="chip">Python</span>
-            <span class="chip">llama.cpp / GGUF</span>
-            <span class="chip">PyTorch</span>
-            <span class="chip">Kotlin / Android</span>
-            <span class="chip">JavaScript / TypeScript</span>
-            <span class="chip">HTML / CSS</span>
-            <span class="chip">GitHub Pages</span>
+          <div class="rows">
+            <div class="row"><span class="r-label">Embedded & firmware</span><span class="r-value mono">C++</span></div>
+            <div class="row"><span class="r-label"><span class="it">AI locale</span><span class="en">Local AI</span></span><span class="r-value mono">Py / C#</span></div>
+            <div class="row"><span class="r-label">Backend & API</span><span class="r-value mono">.NET</span></div>
+            <div class="row"><span class="r-label">Frontend & design</span><span class="r-value mono">TS / JS</span></div>
+            <div class="row"><span class="r-label"><span class="it">Strumenti e Dati</span><span class="en">Tooling & Data</span></span><span class="r-value mono">Py / PS</span></div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <h3 class="reveal" style="margin-top:48px"><span class="it">La galleria degli sticker</span><span class="en">The sticker gallery</span></h3>
-    <p class="section-lead reveal"><span class="it">Il personaggio che rappresenta i miei progetti, tra sport, strada e codice. (Clicca per ingrandire.)</span><span class="en">The character that represents my projects, between sports, road and code. (Click to enlarge.)</span></p>
-    <div class="gallery g4 reveal-stagger">
-      <figure class="shot">
-        <img src="assets/img/avatar-laugh.jpg" alt="Sticker: Marco che ride">
-        <figcaption><span class="it">Quando il build passa al primo colpo.</span><span class="en">When the build passes first try.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/avatar-point.jpg" alt="Sticker: Marco che indica">
-        <figcaption><span class="it">Tu: guarda questo progetto.</span><span class="en">You: look at this project.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/avatar-ok.jpg" alt="Sticker: Marco col segno OK">
-        <figcaption><span class="it">Tutto sotto controllo.</span><span class="en">Everything under control.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/avatar-drive.jpg" alt="Sticker: Marco alla guida col pollice alzato">
-        <figcaption><span class="it">In viaggio verso il prossimo progetto.</span><span class="en">Driving to the next project.</span></figcaption>
-      </figure>
+  <!-- ===== COMPETENZE ===== -->
+  <section id="competenze" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Competenze tecniche</span><span class="en">Technical skills</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Gli strumenti che uso davvero, progetto per progetto — sia nei repository pubblici sia nei lavori riservati descritti più sotto.</span><span class="en">The tools I actually use, project by project — both in the public repositories and in the private work described below.</span></p>
+    </div>
+    <div class="grid g3 reveal-stagger">
+      <article class="card">
+        <h3><span class="it">Embedded e firmware</span><span class="en">Embedded and firmware</span></h3>
+        <p><span class="it">Firmware su microcontrollori, display, sensori e connettività: il prodotto finale gira sull'hardware, senza dipendenze cloud.</span><span class="en">Microcontroller firmware, displays, sensors and connectivity: the final product runs on the hardware, with no cloud dependency.</span></p>
+        <div class="chips">
+          <span class="chip">C / C++</span><span class="chip">ESP32-S3</span><span class="chip">Arduino / PlatformIO</span><span class="chip">AMOLED & TFT</span><span class="chip">BLE</span><span class="chip">Wi-Fi / mDNS</span><span class="chip">MQTT</span><span class="chip">SD / FAT</span><span class="chip">G-code</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3><span class="it">AI locale</span><span class="en">Local AI</span></h3>
+        <p><span class="it">Inferenza sul proprio hardware: LLM, voce e visione artificiale in locale, con modelli quantizzati e pipeline ottimizzate per GPU consumer.</span><span class="en">Inference on your own hardware: LLMs, voice and computer vision running locally, with quantized models and pipelines optimized for consumer GPUs.</span></p>
+        <div class="chips">
+          <span class="chip">llama.cpp / GGUF</span><span class="chip">PyTorch</span><span class="chip">ONNX Runtime</span><span class="chip">STT / TTS</span><span class="chip">sherpa-onnx</span><span class="chip">YOLO</span><span class="chip">CUDA</span><span class="chip">FastAPI</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Backend e desktop</h3>
+        <p><span class="it">Server self-hosted, API documentate, persistenza locale: .NET, Python e app Android native, con CI e versionamento SemVer.</span><span class="en">Self-hosted servers, documented APIs, local persistence: .NET, Python and native Android apps, with CI and SemVer releases.</span></p>
+        <div class="chips">
+          <span class="chip">C# / .NET</span><span class="chip">Python</span><span class="chip">Kotlin / Android</span><span class="chip">REST / OpenAPI</span><span class="chip">SQLite</span><span class="chip">NAudio</span><span class="chip">GitHub Actions</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Frontend e design</h3>
+        <p><span class="it">Interfacce web curate, design system con token, tema chiaro/scuro, bilingue e accessibilità: siti statici senza build, pronti per GitHub Pages.</span><span class="en">Carefully crafted web interfaces, token-based design systems, light/dark themes, bilingual content and accessibility: static sites with no build, ready for GitHub Pages.</span></p>
+        <div class="chips">
+          <span class="chip">JavaScript / TypeScript</span><span class="chip">HTML / CSS</span><span class="chip">Design system</span><span class="chip">IT / EN</span><span class="chip">A11y</span><span class="chip">React</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Grafica 3D e tempo reale</span><span class="en">3D graphics and real time</span></h3>
+        <p><span class="it">Ricostruzione fotogrammetrica, visualizzatori 3D, mappe e globi interattivi, motori di gioco: grafica in tempo reale su desktop e mobile.</span><span class="en">Photogrammetric reconstruction, 3D viewers, interactive maps and globes, game engines: real-time graphics on desktop and mobile.</span></p>
+        <div class="chips">
+          <span class="chip">Godot / GDScript</span><span class="chip">Fotogrammetria</span><span class="chip">Three.js</span><span class="chip">WebGL</span><span class="chip">Shaders</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Strumenti, dati e automazione</span><span class="en">Tooling, data and automation</span></h3>
+        <p><span class="it">Scripting di build e rilascio, analisi dati, automazioni e utility: tutto ciò che serve per far girare un progetto senza attrito.</span><span class="en">Build and release scripting, data analysis, automation and utilities: everything needed to keep a project running without friction.</span></p>
+        <div class="chips">
+          <span class="chip">PowerShell / Bash</span><span class="chip">Git</span><span class="chip">Python tooling</span><span class="chip">FFmpeg</span><span class="chip">Bot / automazioni</span><span class="chip">Documentazione tecnica</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PROGETTI RISERVATI ===== -->
+  <section id="riservati" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Progetti riservati</span><span class="en">Private projects</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Una selezione di lavori non pubblici, descritti in forma anonima: definiscono le competenze qui sopra, ma nomi e codice non sono referenziati.</span><span class="en">A selection of non-public works, described anonymously: they define the skills above, but names and code are not referenced.</span></p>
+    </div>
+    <div class="grid g3 reveal-stagger">
+      <article class="card">
+        <h3><span class="it">Piattaforme AI locali</span><span class="en">Local AI platforms</span></h3>
+        <p><span class="it">Applicazioni web servite in locale per la gestione di prompt, modelli e cache di inferenza: frontend TypeScript, backend Node, esecuzione interamente offline su macchina dell'utente.</span><span class="en">Locally served web applications for managing prompts, models and inference caching: TypeScript frontend, Node backend, running fully offline on the user's machine.</span></p>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">llama.cpp</span><span class="chip">offline</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Visione artificiale e rilevamento</span><span class="en">Computer vision and detection</span></h3>
+        <p><span class="it">Pipeline di rilevamento oggetti e classificazione: acquisizione frame in tempo reale, modelli addestrati su dataset personalizzati, nodi di inferenza offline e visualizzazioni dei risultati.</span><span class="en">Object detection and classification pipelines: real-time frame capture, models trained on custom datasets, offline inference nodes and result visualization.</span></p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span class="chip">ONNX</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Applicazioni 3D e mappe</span><span class="en">3D applications and maps</span></h3>
+        <p><span class="it">Ricostruzione di scene 3D da fotogrammetria mobile, visualizzatori interattivi, mappe e globi 3D navigabili in tempo reale su desktop e browser.</span><span class="en">3D scene reconstruction from mobile photogrammetry, interactive viewers, real-time navigable 3D maps and globes on desktop and browser.</span></p>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip">Fotogrammetria</span><span class="chip">GIS</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Game development</span><span class="en">Game development</span></h3>
+        <p><span class="it">Progetto di gioco sportivo 2D/3D con motore Godot: fisica, intelligenza artificiale avversaria, editor di scenari e pipeline di build multipiattaforma.</span><span class="en">2D/3D sports game project on the Godot engine: physics, opponent AI, scenario editor and multi-platform build pipeline.</span></p>
+        <div class="chips"><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Game AI</span><span class="chip">Shaders</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Gestione dati e web app</span><span class="en">Data management and web apps</span></h3>
+        <p><span class="it">Piattaforme di gestione per uso personale e piccola impresa — inventari, cataloghi, anagrafiche — con backend dedicato, frontend web e persistenza locale.</span><span class="en">Management platforms for personal and small-business use — inventories, catalogs, records — with a dedicated backend, web frontend and local persistence.</span></p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">REST</span><span class="chip">Database locale</span></div>
+      </article>
+      <article class="card">
+        <h3><span class="it">Tool desktop e automazione</span><span class="en">Desktop tools and automation</span></h3>
+        <p><span class="it">Utility Windows per cattura schermo e streaming, bot di automazione e strumenti di monitoraggio: ciò che risolve un problema ripetitivo in pochi megabyte.</span><span class="en">Windows utilities for screen capture and streaming, automation bots and monitoring tools: whatever solves a repetitive problem in a few megabytes.</span></p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">Streaming</span><span class="chip">Bot</span></div>
+      </article>
     </div>
   </section>
 
