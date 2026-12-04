@@ -103,7 +103,7 @@ const DICT = {
     "contributi.upstream": "Progetto originale",
     "contributi.fork": "Il mio fork",
 
-    "footer.built": "Sito statico bilingue, nessun build, nessun tracker.",
+    "footer.built": "Sito statico bilingue. Analytics GA4/GTM con IP anonimizzato.",
     "footer.source": "Codice sorgente",
     "footer.license": "Contenuti e codice del sito: MIT.",
 
@@ -221,7 +221,7 @@ const DICT = {
     "contributi.upstream": "Original project",
     "contributi.fork": "My fork",
 
-    "footer.built": "Static bilingual website, no build, no trackers.",
+    "footer.built": "Static bilingual website. GA4/GTM analytics with anonymized IP.",
     "footer.source": "Source code",
     "footer.license": "Site code and content: MIT.",
 
