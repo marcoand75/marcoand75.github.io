@@ -10,6 +10,10 @@ const DICT = {
     "nav.contributi": "Contributi",
     "nav.github": "GitHub",
     "nav.contatti": "Contatti",
+    "nav.ia": "AI Locale",
+    "nav.stampa": "Stampa 3D",
+    "nav.sys": "Sistemi e reti",
+    "nav.riservati": "Riservati",
 
     "lang.switchToIt": "Passa all'italiano",
     "lang.switchToEn": "Passa all'inglese",
@@ -27,6 +31,18 @@ const DICT = {
 
     "contributi.title": "Fork e contributi — Marco Andreacchio",
     "contributi.meta": "I fork pubblici di Marco Andreacchio: cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali da cui derivano.",
+
+    "ia.title": "AI Locale — Marco Andreacchio",
+    "ia.meta": "AI locale: ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking sui hardware locali di Marco.",
+
+    "stampa.title": "Stampa 3D — Marco Andreacchio",
+    "stampa.meta": "Stampa 3D: design e prototipi personali, stampanti industriali (ZEUS, SDM 3 D, Core 300), controlli Arduino e CAD.",
+
+    "sys.title": "Sistemi e reti — Marco Andreacchio",
+    "sys.meta": "Sistemi e reti: dominio Microsoft, router, firewall Linux, OpenWRT, reti WiFi, VPN, Active Directory, dati e database.",
+
+    "riservati.title": "Progetti riservati — Marco Andreacchio",
+    "riservati.meta": "Progetti riservati descritti in forma anonima: piattaforme AI locali, visione, 3D, game, dati, automazione.",
 
     "notfound.title": "Pagina non trovata — Marco Andreacchio",
     "notfound.meta": "La pagina richiesta non esiste.",
@@ -112,6 +128,10 @@ const DICT = {
     "nav.contributi": "Contributions",
     "nav.github": "GitHub",
     "nav.contatti": "Contact",
+    "nav.ia": "Local AI",
+    "nav.stampa": "3D Printing",
+    "nav.sys": "Systems and networks",
+    "nav.riservati": "Private",
 
     "lang.switchToIt": "Switch to Italian",
     "lang.switchToEn": "Switch to English",
@@ -129,6 +149,18 @@ const DICT = {
 
     "contributi.title": "Forks and contributions — Marco Andreacchio",
     "contributi.meta": "Public forks by Marco Andreacchio: cpr-vcodex-steroids, freeink-sdk and steam-deck-tools, with the upstream projects they come from.",
+
+    "ia.title": "Local AI — Marco Andreacchio",
+    "ia.meta": "Local AI: ComfyUI, image generation, YOLOX training, real-time detection and tracking on Marco's own hardware.",
+
+    "stampa.title": "3D Printing — Marco Andreacchio",
+    "stampa.meta": "3D Printing: personal designs and prototypes, industrial printers (ZEUS, SDM 3 D, Core 300), Arduino controls and CAD.",
+
+    "sys.title": "Systems and networks — Marco Andreacchio",
+    "sys.meta": "Systems and networks: Microsoft domain, routers, Linux firewall, OpenWRT, WiFi networks, VPN, Active Directory, data and databases.",
+
+    "riservati.title": "Private projects — Marco Andreacchio",
+    "riservati.meta": "Private projects described anonymously: local AI platforms, vision, 3D, games, data, automation.",
 
     "notfound.title": "Page not found — Marco Andreacchio",
     "notfound.meta": "The requested page does not exist.",

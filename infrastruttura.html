@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n-title="sys.title">Sistemi e reti — Marco Andreacchio</title>
+<meta name="description" data-i18n-description="sys.meta" content="Sistemi e reti: dominio Microsoft, router, firewall Linux, OpenWRT, reti WiFi, VPN, Active Directory, dati e database.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://marcoand75.github.io/infrastruttura.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marco Andreacchio">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Sistemi e reti — Marco Andreacchio">
+<meta property="og:description" content="Sistemi e reti: dominio Microsoft, router, firewall Linux, OpenWRT, reti WiFi, VPN, Active Directory, dati e database.">
+<meta property="og:url" content="https://marcoand75.github.io/infrastruttura.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sistemi e reti — Marco Andreacchio">
+<meta name="twitter:description" content="Sistemi e reti: dominio Microsoft, router, firewall Linux, OpenWRT, reti WiFi, VPN, Active Directory, dati e database.">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
+<header class="top" id="site-header">
+  <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
+    <a href="index.html" class="brand" aria-label="marcoand75 — home">
+      <span class="brand-mark" aria-hidden="true"><span class="dot"></span></span>
+      <span class="brand-name">marco<span class="accent">and75</span></span>
+    </a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" title="Apri il menu" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div id="navLinks" class="nav-links">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+      <a href="progetti.html" class="nav-link" data-i18n="nav.progetti">Progetti</a>
+      <a href="ia-locale.html" class="nav-link" data-i18n="nav.ia">AI Locale</a>
+      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
+      <a href="infrastruttura.html" class="nav-link active" aria-current="page" data-i18n="nav.sys">Sistemi e reti</a>
+      <a href="progetti-riservati.html" class="nav-link" data-i18n="nav.riservati">Riservati</a>
+      <a href="contributi.html" class="nav-link" data-i18n="nav.contributi">Contributi</a>
+      <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <button id="langBtn" class="ctrl-btn lang-btn" type="button" aria-label="Passa all'inglese" title="Passa all'inglese" hidden>
+        <span data-lang-code="it" lang="it">IT</span><span class="lang-divider">/</span><span data-lang-code="en" lang="en">EN</span>
+      </button>
+      <button id="themeBtn" class="ctrl-btn theme-btn" type="button" aria-label="Attiva il tema chiaro" title="Attiva il tema chiaro" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-text">Scuro</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <section class="hero wrap reveal">
+    <div>
+      <h1><span class="it">Sistemi e reti</span><span class="en">Systems and networks</span></h1>
+      <p class="lead">
+        <span class="it">Infrastruttura privata e aziendale: dominio Microsoft, reti LAN/WAN, firewall, VPN, Active Directory, dati e applicazioni gestionali, tutti documentati in italiano e inglese.</span>
+        <span class="en">Private and business infrastructure: Microsoft domain, LAN/WAN networks, firewall, VPN, Active Directory, data and management applications, all documented in Italian and English.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="progetti.html"><span data-i18n="home.hero.cta.progetti">Vedi i progetti</span></a>
+        <a class="btn ghost" href="mailto:marcoand75@gmail.com"><span data-i18n="home.hero.cta.contatti">Contattami</span></a>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>Domain</b> Microsoft</span>
+        <span class="badge"><b>Firewall</b> Linux</span>
+        <span class="badge"><b>Router</b> OpenWRT</span>
+        <span class="badge"><b>VPN</b> OpenVPN</span>
+      </div>
+    </div>
+    <div class="hero-face-wrap reveal" style="transition-delay:.15s">
+      <div class="hero-face-frame">
+        <img src="assets/img/sticker-networking-microsoft.jpg" alt="Sticker: networking e dominio Microsoft" style="display:block;width:100%;border-radius:16px">
+      </div>
+    </div>
+  </section>
+
+  <section id="rete" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Rete e infrastruttura</span><span class="en">Network and infrastructure</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Domini, router, firewall, VPN e reti WiFi: l'infrastruttura che tiene insieme servizi e dispositivi.</span><span class="en">Domains, routers, firewalls, VPNs and WiFi networks: the infrastructure holding services and devices together.</span></p>
+    </div>
+    <div class="grid g3 reveal-stagger">
+      <article class="card">
+        <h3><span class="it">Dominio Microsoft</span><span class="en">Microsoft domain</span></h3>
+        <p><span class="it">Active Directory, DNS, DHCP e GPO come nucleo dell'infrastruttura aziendale: gestione identità, policy e risorse con coerenza.</span><span class="en">Active Directory, DNS, DHCP and GPO as the core of the business infrastructure: identity, policy and resource management with consistency.</span></p>
+      </article>
+      <article class="card">
+        <h3>Router e firewall</h3>
+        <p><span class="it">Firewall e routing Linux (pfSense/OPNsense): insiemi di regole, DMZ, NAT e VPN con logging.</span><span class="en">Linux routers and firewalls (pfSense/OPNsense): rule sets, DMZ, NAT and VPNs with logging.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">OpenWRT e reti WiFi</span><span class="en">OpenWRT and WiFi networks</span></h3>
+        <p><span class="it">Router OpenWRT per reti private e WiFi mesh/casa: VLAN, SSID dedicati e monitoraggio segnale.</span><span class="en">OpenWRT routers for private networks and WiFi mesh/home: VLANs, dedicated SSIDs and signal monitoring.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">VPN e accesso remoto</span><span class="en">VPN and remote access</span></h3>
+        <p><span class="it">OpenVPN come infrastruttura di accesso remoto ai sistemi aziendali: autenticazione, split tunneling e audit.</span><span class="en">OpenVPN as the remote-access infrastructure for business systems: authentication, split tunneling and audit.</span></p>
+      </article>
+      <article class="card">
+        <h3>Google Workspace</h3>
+        <p><span class="it">Email, calendario, file e amministrazione: configurazione dominio e strumenti di conformità usati nella gestione quotidiana.</span><span class="en">Email, calendar, files and administration: domain configuration and day-to-day management tools.</span></p>
+      </article>
+      <article class="card">
+        <h3>Microsoft Server e AD</h3>
+        <p><span class="it">Server di produzione con Active Directory, GPO e ruoli di servizio: gestione di workstation e servizi legacy.</span><span class="en">Production servers with Active Directory, GPO and service roles: workstation and legacy service management.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="dati" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Dati, database e applicazioni</span><span class="en">Data, databases and applications</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Modellazione dati, database, API gestionali e Business Intelligence: da schema a dashboard.</span><span class="en">Data modeling, databases, management APIs and Business Intelligence: from schema to dashboard.</span></p>
+    </div>
+    <div class="grid g3 reveal-stagger">
+      <article class="card">
+        <h3><span class="it">Progettazione dati e base dati</span><span class="en">Data design and databases</span></h3>
+        <p><span class="it">Progettazione concettuale e logica dei dati: relazioni, vincoli, normalizzazione e piano di backup.</span><span class="en">Conceptual and logical data design: relationships, constraints, normalization and backup plan.</span></p>
+      </article>
+      <article class="card">
+        <h3>MSSQL</h3>
+        <p><span class="it">Database relazionale per applicazioni aziendali: schema, stored procedure, tuning e replica.</span><span class="en">Relational database for business applications: schema, stored procedures, tuning and replication.</span></p>
+      </article>
+      <article class="card">
+        <h3>Postgres</h3>
+        <p><span class="it">Database open source per servizi e applicazioni: migrazioni, performance e operational readiness.</span><span class="en">Open source database for services and applications: migrations, performance and operational readiness.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">API gestionali</span><span class="en">Management APIs</span></h3>
+        <p><span class="it">API REST per i processi aziendali: design, versionamento, documentazione e integrazione con frontend.</span><span class="en">REST APIs for business processes: design, versioning, documentation and frontend integration.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">BI - Business Intelligence</span><span class="en">BI and Business Intelligence</span></h3>
+        <p><span class="it">Modellazione per il riporto e pipeline di acquisizione dati: data warehouse, dashboard e definizione KPI.</span><span class="en">Reporting model and data acquisition pipeline: data warehouse, dashboards and KPI definition.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">Script di configurazione automatica</span><span class="en">Automatic configuration scripts</span></h3>
+        <p><span class="it">Script di deploy e configurazione (PowerShell, Bash) per ambienti ripetibili e riduzione del lavoro manuale.</span><span class="en">Deploy and configuration scripts (PowerShell, Bash) for repeatable environments and less manual work.</span></p>
+      </article>
+      <article class="card">
+        <h3><span class="it">Teleassistenza</span><span class="en">Remote assistance</span></h3>
+        <p><span class="it">Supporto tecnico remoto e automazione del triage: strumenti, procedure e handoff documentati.</span><span class="en">Remote technical support and triage automation: tools, procedures and documented handoffs.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Esempio di flusso</span><span class="en">Example flow</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Un percorso tipico: utente → rete → server → dati → applicazione → dashboard.</span><span class="en">A typical path: user → network → server → data → application → dashboard.</span></p>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-b">
+        <p><span class="it">Utente → Rete/VPN → Server/AD → Database → API gestionali → BI/Dashboard.</span><span class="en">User → Network/VPN → Server/AD → Database → Management API → BI/Dashboard.</span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="row wrap">
+    <span>Marco Andreacchio — marcoand75. <span data-i18n="footer.built">Sito statico bilingue, nessun build, nessun tracker.</span></span>
+    <span><a href="https://github.com/marcoand75/marcoand75.github.io" target="_blank" rel="noopener noreferrer"><span class="pill" data-i18n="footer.source">Codice sorgente</span></a> <span class="pill">MIT</span></span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js" type="module"></script>
+<script src="assets/site.js" type="module"></script>
+</body>
+</html>
