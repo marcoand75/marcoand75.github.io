@@ -8,14 +8,14 @@
 
 ## 0. Regola madre: sito generale e siti di progetto
 
-- **Sito generale**: la repo `utente.github.io` (es. `marcoand75.github.io`) è l'hub personale.
+- **Sito generale**: la repo `marcoand75.github.io` (es. `marcoand75.github.io`) è l'hub personale.
   Contiene: chi sono, aree tematiche, progetti in evidenza, contatti. È l'unico punto che
   rappresenta la persona.
-- **Siti di progetto**: ogni progetto con proprie pagine (es. `utente.github.io/NomeProgetto/`)
+- **Siti di progetto**: ogni progetto con proprie pagine (es. `marcoand75.github.io/NomeProgetto/`)
   è un sito separato nella sua repo.
 - **Regola obbligatoria**: ogni sito di progetto deve avere un **link al sito generale**,
   ben visibile:
-  - nella nav, come prima voce dopo il brand: `<a href="https://utente.github.io/">Sito generale</a>`;
+  - nella nav, come prima voce dopo il brand: `<a href="https://marcoand75.github.io/">Sito generale</a>`;
   - e nel footer, riga dedicata: `← Torna al sito generale`.
 - Il sito generale, in cambio, linka i siti di progetto nelle sezioni "Progetti" e "In evidenza".
 - Il sito generale NON dipende dai progetti: deve reggersi da solo anche se i progetti spariscono.
@@ -63,7 +63,7 @@ Regole:
 
 ```json
 {
-  "site": { "name": "nome-sito", "url": "https://utente.github.io/" },
+  "site": { "name": "nome-sito", "url": "https://marcoand75.github.io/" },
   "analytics": { "gtm": "GTM-XXXXXXXXXX", "ga4": "G-XXXXXXXXXX" }
 }
 ```

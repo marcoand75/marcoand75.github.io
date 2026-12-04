@@ -141,12 +141,9 @@ function toggleTheme() {
   applyTheme();
 }
 
-function menuIcon(open) {
-  const icon = open
-    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-  // Etichetta sempre visibile: il solo hamburger non basta a far capire che c'è un menu.
-  return icon + '<span class="menu-label">Menu</span>';
+function menuIconPath(open) {
+  // Solo il path cambia: il markup del bottone (icona + etichetta) resta stabile.
+  return open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16';
 }
 
 // The navigation is already in the HTML (Â§3.2): here we only add the mobile
@@ -199,15 +196,16 @@ function initNav() {
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', t(open ? 'nav.closeMenu' : 'nav.openMenu', LANG));
       menuButton.setAttribute('title', t(open ? 'nav.closeMenu' : 'nav.openMenu', LANG));
-      menuButton.innerHTML = menuIcon(open);
+      const iconPath = menuButton.querySelector('svg path');
+      if (iconPath) iconPath.setAttribute('d', menuIconPath(open));
     };
 
     menuButton.addEventListener('click', () => {
       const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
       setMenu(willOpen);
-      // Gestione del focus: all'apertura il primo link, alla chiusura il bottone.
-      if (willOpen) menu.querySelector('a')?.focus({ preventScroll: true });
-      else menuButton.focus();
+      // Alla chiusura via bottone il focus torna sul bottone. Niente focus forzato
+      // in apertura: su touch puo dare la sensazione che il menu non risponda.
+      if (!willOpen) menuButton.focus();
     });
 
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
