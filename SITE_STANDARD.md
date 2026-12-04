@@ -1,8 +1,11 @@
 # SITE_STANDARD.md — Standard per siti statici bilingue su GitHub Pages
 
 > **Base di verità** per creare, aggiornare e normalizzare siti statici senza build.
-> Versione: 1.0 — mantenedore: marcoand75. Questo file si copia (o si referenzia) in ogni
+> Versione: 1.1 — mantenedore: marcoand75. Questo file si copia (o si referenzia) in ogni
 > nuova repo di sito. Ogni convenzione nuova entra PRIMA qui, poi si applica al sito.
+>
+> Changelog: 1.1 — menu mobile: etichetta "Menu" nel markup iniziale, swap solo icona,
+> niente focus forzato in apertura. 1.0 — prima versione completa.
 
 ---
 
@@ -203,6 +206,7 @@ salva la scelta in `localStorage` (prefisso sito) ed emette l'evento `<prefisso>
             aria-controls="navLinks" aria-expanded="false"
             aria-label="Apri il menu" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="menu-label">Menu</span>
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link active" aria-current="page" data-i18n="nav.home">Home</a>
@@ -221,7 +225,8 @@ salva la scelta in `localStorage` (prefisso sito) ed emette l'evento `<prefisso>
 
 Il solo hamburger NON basta: l'utente deve capire al volo che c'è un menu.
 
-1. **Bottone etichettato**: icona + testo "Menu" sempre visibile; non solo icona.
+1. **Bottone etichettato nel markup iniziale**: icona + testo "Menu" scritti direttamente
+   nell'HTML, visibili al primo sguardo — MAI iniettati dal JS dopo il primo tap.
 2. **Target tattile**: area minima 44×44px (`min-width/min-height: 44px`).
 3. **Evidenza colore**: bordo e testo nel colore accento, hover con glow —
    stesso linguaggio dei tab: si VEDE che è cliccabile.
@@ -239,9 +244,11 @@ Il solo hamburger NON basta: l'utente deve capire al volo che c'è un menu.
 
 ### 5.3 Comportamento JS (site.js)
 
-- `setMenu(open)`: toggle `.open`, `aria-expanded`, icona X/hamburger + etichetta.
-- Apertura: focus primo link. Chiusura (bottone/Esc): focus sul bottone.
-- `Esc` e click fuori: chiusura globale. Click su link: chiusura.
+- `setMenu(open)`: toggle `.open`, `aria-expanded`, e **swap solo del path SVG** dell'icona
+  (`hamburger` ↔ `X`). Mai `innerHTML` rebuild: il bottone e l'etichetta restano stabili.
+- **Focus**: nessun focus forzato al primo link in apertura (su touch dà la sensazione che
+  il menu non risponda). Alla chiusura via bottone o `Esc` il focus torna sul bottone.
+- `Esc` e click fuori dall'header: chiusura globale. Click su link: chiusura.
 - Desktop ≥981px: menu inline, bottone nascosto.
 
 ---
