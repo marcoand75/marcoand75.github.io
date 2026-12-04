@@ -1,0 +1,43 @@
+# marcoand75.github.io — sito personale
+
+Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: esperienze,
+competenze e link ai progetti pubblici su GitHub.
+
+- **Home** (<https://marcoand75.github.io/>): chi sono, competenze, galleria sticker, progetti in evidenza e contatti.
+- **Progetti** (<https://marcoand75.github.io/progetti.html>): tutte le repository pubbliche con descrizione, linguaggio, licenza e anno.
+- **Contributi** (<https://marcoand75.github.io/contributi.html>): i fork pubblici con link ai progetti originali.
+
+## Struttura
+
+```
+index.html          home
+progetti.html       progetti pubblici
+contributi.html     fork e contributi
+404.html            pagina non trovata
+robots.txt, sitemap.xml
+assets/
+  style.css         design system (token, componenti, tema chiaro/scuro)
+  site.js           nav mobile, lingua, tema, contatori, reveal, lightbox
+  i18n.js           dizionario IT/EN
+  theme-init.js     tema applicato prima del render (nessun lampo)
+  favicon.svg
+  img/              avatar sticker, screenshot dei progetti, esempi generati
+```
+
+## Regole del sito
+
+- Statico puro: nessun build, nessuna dipendenza esterna, nessun tracker.
+- Si apre con un server HTTP (i moduli ES non funzionano con `file://`):
+
+  ```powershell
+  py -m http.server 8765 --directory .
+  ```
+
+- Tema chiaro/scuro e lingua persistono in `localStorage` con prefisso `marco_`
+  (l'host serve più siti: il prefisso evita collisioni con gli altri progetti).
+- Il sito linka solo progetti **pubblici**: le repository private non sono referenziate.
+- Le immagini si ingrandiscono con click/`Invio`, `←`/`→` navigano, `Esc` chiude.
+
+## Licenza
+
+Codice e contenuti del sito: MIT.

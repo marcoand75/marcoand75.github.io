@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marcoand75.github.io/Sparky-ESP32/sitemap.xml
+Sitemap: https://marcoand75.github.io/sitemap.xml
