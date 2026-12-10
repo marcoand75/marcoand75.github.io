@@ -33,7 +33,7 @@ const DICT = {
     "contributi.meta": "I fork pubblici di Marco Andreacchio: cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali da cui derivano.",
 
     "ia.title": "AI Locale — Marco Andreacchio",
-    "ia.meta": "AI locale: ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking sui hardware locali di Marco.",
+    "ia.meta": "AI locale: ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking sull'hardware locale di Marco.",
 
     "stampa.title": "Stampa 3D — Marco Andreacchio",
     "stampa.meta": "Prodotti commercializzati: kit con manuali di assemblaggio e firmware custom su base Arduino, dalle prime 3D1 autostampate alle stampanti industriali ZEUS, SDM 3D, Core 300 e XXL.",
@@ -117,6 +117,7 @@ const DICT = {
     "nf.title": "Pagina non trovata",
     "nf.lead": "L'indirizzo non corrisponde a nessuna pagina di questo sito.",
     "nf.home": "Torna alla home",
+    "nav.top": "Torna su",
   },
   en: {
     "nav.label": "Primary navigation",
@@ -154,7 +155,7 @@ const DICT = {
     "ia.meta": "Local AI: ComfyUI, image generation, YOLOX training, real-time detection and tracking on Marco's own hardware.",
 
     "stampa.title": "3D Printing — Marco Andreacchio",
-    "stampa.meta": "Commercial products: kits sold with assembly manuals and custom firmware based on Arduino, from the first self-printed 3D1 to industrial printers ZEUS, SDM 3 D, Core 300 and XXL.",
+    "stampa.meta": "Commercial products: kits sold with assembly manuals and custom firmware based on Arduino, from the first self-printed 3D1 to industrial printers ZEUS, SDM 3D, Core 300 and XXL.",
 
     "sys.title": "Systems and networks — Marco Andreacchio",
     "sys.meta": "Systems and networks: Microsoft domain, routers, Linux firewall, OpenWRT, WiFi networks, VPN, Active Directory, data and databases.",
@@ -235,6 +236,7 @@ const DICT = {
     "nf.title": "Page not found",
     "nf.lead": "This address does not match any page of the site.",
     "nf.home": "Back to home",
+    "nav.top": "Back to top",
   },
 };
 

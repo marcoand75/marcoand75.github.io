@@ -1,16 +1,15 @@
 ﻿// marcoand75.github.io — shared site module
 // Progressive enhancement: navigation, language and theme are already in the
-// HTML, this file only wires the controls, animates the repository counters
-// (starting from the real values written in the HTML), reveals content on
-// scroll, and starts hero faces.
+// HTML, this file wires controls, counters, scroll reveals, tabs, lightbox,
+// reading progress, back-to-top and pointer spotlight.
 
 import { DICT } from './i18n.js';
 
 document.documentElement.classList.add('js');
 
 const fileName = location.pathname.split('/').pop() || 'index.html';
-
 const STORAGE_PREFIX = 'marco_';
+const REDUCED_MOTION = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function readStorage(key) {
   try {
@@ -29,7 +28,7 @@ function writeStorage(key, value) {
 }
 
 // The static HTML is Italian: the stored preference wins, otherwise the page
-// keeps its declared language (no automatic browser sniffing, Â§5.2).
+// keeps its declared language (no automatic browser sniffing, §5.2).
 const storedLanguage = readStorage('lang');
 let LANG = storedLanguage === 'en' || storedLanguage === 'it' ? storedLanguage : 'it';
 // theme-init.js already resolved the theme in <head>; the page must not
@@ -66,8 +65,6 @@ function applyLang() {
 
   document.querySelectorAll('[data-i18n-title]').forEach((element) => {
     const value = t(element.dataset.i18nTitle, LANG);
-    // <title> carries its text as content: the title attribute would not
-    // change the document title.
     if (element.tagName === 'TITLE') element.textContent = value;
     else element.title = value;
   });
@@ -75,7 +72,6 @@ function applyLang() {
   const description = document.querySelector('meta[name="description"][data-i18n-description]');
   if (description) {
     description.content = t(description.dataset.i18nDescription, LANG);
-    // The social cards follow the visible language.
     setMetaContent('meta[property="og:title"], meta[name="twitter:title"]', document.title);
     setMetaContent(
       'meta[property="og:description"], meta[name="twitter:description"]',
@@ -110,6 +106,12 @@ function applyLang() {
     menuButton.setAttribute('title', t(open ? 'nav.closeMenu' : 'nav.openMenu', LANG));
   }
 
+  const topButton = document.getElementById('backToTop');
+  if (topButton) {
+    topButton.setAttribute('aria-label', t('nav.top', LANG));
+    topButton.setAttribute('title', t('nav.top', LANG));
+  }
+
   document.dispatchEvent(new CustomEvent('marco:languagechange', { detail: { language: LANG } }));
 }
 
@@ -126,7 +128,8 @@ function applyTheme() {
   if (button) {
     const isDark = THEME === 'dark';
     button.dataset.theme = THEME;
-    button.querySelector('.theme-text').textContent = t(isDark ? 'theme.dark' : 'theme.light', LANG);
+    const textEl = button.querySelector('.theme-text');
+    if (textEl) textEl.textContent = t(isDark ? 'theme.dark' : 'theme.light', LANG);
     button.setAttribute('aria-pressed', String(isDark));
     button.setAttribute('aria-label', t(isDark ? 'theme.switchToLight' : 'theme.switchToDark', LANG));
     button.setAttribute('title', t(isDark ? 'theme.switchToLight' : 'theme.switchToDark', LANG));
@@ -146,8 +149,6 @@ function menuIconPath(open) {
   return open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16';
 }
 
-// The navigation is already in the HTML (Â§3.2): here we only add the mobile
-// menu behaviour and the control wiring.
 // Tabs: progressive enhancement for multi-area pages. Without JS every panel
 // stays visible (the CSS hides panels only when html.js is set).
 function initTabs() {
@@ -157,32 +158,51 @@ function initTabs() {
   const panels = [...root.querySelectorAll('.tab-panel')];
   if (!buttons.length || !panels.length) return;
 
-  const activate = (button) => {
+  const revealPanelChildren = (panel) => {
+    panel.querySelectorAll('.pending').forEach((el) => {
+      el.classList.remove('pending');
+      el.classList.add('visible');
+    });
+  };
+
+  const activate = (button, scrollTab = false) => {
     const target = button.dataset.tab;
     buttons.forEach((b) => {
       const on = b === button;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
+      b.setAttribute('tabindex', on ? '0' : '-1');
     });
-    panels.forEach((panel) => panel.classList.toggle('active', panel.dataset.tab === target));
+    panels.forEach((panel) => {
+      const on = panel.dataset.tab === target;
+      panel.classList.toggle('active', on);
+      if (on) revealPanelChildren(panel);
+    });
+    if (scrollTab && button.scrollIntoView) {
+      button.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    }
   };
 
   buttons.forEach((button, index) => {
-    button.addEventListener('click', () => activate(button));
+    button.addEventListener('click', () => activate(button, true));
     button.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      if (next === null) return;
       event.preventDefault();
-      const delta = event.key === 'ArrowRight' ? 1 : -1;
-      const next = (index + delta + buttons.length) % buttons.length;
       buttons[next].focus();
-      activate(buttons[next]);
+      activate(buttons[next], true);
     });
   });
 
-  activate(buttons[0]);
+  activate(buttons[0], false);
 }
 
 function initNav() {
+  const header = document.getElementById('site-header');
   const menuButton = document.getElementById('menuToggle');
   const menu = document.getElementById('navLinks');
   const langButton = document.getElementById('langBtn');
@@ -193,6 +213,7 @@ function initNav() {
 
     const setMenu = (open) => {
       menu.classList.toggle('open', open);
+      header?.classList.toggle('menu-open', open);
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', t(open ? 'nav.closeMenu' : 'nav.openMenu', LANG));
       menuButton.setAttribute('title', t(open ? 'nav.closeMenu' : 'nav.openMenu', LANG));
@@ -204,7 +225,7 @@ function initNav() {
       const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
       setMenu(willOpen);
       // Alla chiusura via bottone il focus torna sul bottone. Niente focus forzato
-      // in apertura: su touch puo dare la sensazione che il menu non risponda.
+      // in apertura: su touch può dare la sensazione che il menu non risponda.
       if (!willOpen) menuButton.focus();
     });
 
@@ -241,7 +262,7 @@ function initNav() {
 }
 
 // The real value lives in the HTML (data-count): the animation only replays
-// it, it never invents it (Â§12.4).
+// it, it never invents it (§12.4).
 function initCounters() {
   const targets = document.querySelectorAll('[data-stat]');
 
@@ -250,8 +271,12 @@ function initCounters() {
     if (!Number.isFinite(target)) return;
     const divisor = Number(element.dataset.div || 1);
     const suffix = element.dataset.suffix || '';
+    if (REDUCED_MOTION()) {
+      element.textContent = (divisor > 1 ? (target / divisor).toFixed(1) : target) + suffix;
+      return;
+    }
     const start = performance.now();
-    const duration = 1100;
+    const duration = 900;
 
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration);
@@ -272,18 +297,23 @@ function initCounters() {
       animate(entry.target);
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0.25 });
 
   targets.forEach((element) => observer.observe(element));
 }
 
-// Only what is below the fold is hidden, and only when the observer exists.
+// Observe individual elements and stagger-grid children so tall mobile grids
+// (like the 13 hobby cards) never stay hidden while scrolling.
 function initReveals() {
-  const elements = document.querySelectorAll('.reveal, .reveal-stagger');
-  if (!elements.length) return;
+  const singles = [...document.querySelectorAll('.reveal')];
+  const staggerChildren = [...document.querySelectorAll('.reveal-stagger > *')];
+  if (!singles.length && !staggerChildren.length) return;
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || !('IntersectionObserver' in window)) return;
+  if (REDUCED_MOTION() || !('IntersectionObserver' in window)) {
+    singles.forEach((el) => el.classList.add('visible'));
+    staggerChildren.forEach((el) => el.classList.add('visible'));
+    return;
+  }
 
   const observer = new IntersectionObserver((entries, instance) => {
     entries.forEach((entry) => {
@@ -292,22 +322,31 @@ function initReveals() {
       entry.target.classList.add('visible');
       instance.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' });
 
-  elements.forEach((element) => {
-    if (element.getBoundingClientRect().top > innerHeight) {
+  const register = (element, delayMs = 0) => {
+    if (delayMs > 0) element.style.transitionDelay = `${delayMs}ms`;
+    const rect = element.getBoundingClientRect();
+    // Elements inside display:none tab panels have width=0 & height=0: keep them visible.
+    if ((rect.width === 0 && rect.height === 0) || rect.top <= innerHeight * 0.96) {
+      element.classList.add('visible');
+    } else {
       element.classList.add('pending');
       observer.observe(element);
-    } else {
-      element.classList.add('visible');
     }
+  };
+
+  singles.forEach((el) => register(el));
+  document.querySelectorAll('.reveal-stagger').forEach((group) => {
+    group.classList.add('visible');
+    [...group.children].forEach((child, idx) => {
+      register(child, (idx % 3) * 55);
+    });
   });
 }
 
-// Image lightbox: every screenshot of the site opens enlarged, with the caption
-// of the figure, the keyboard navigation between the images and the current
-// language kept in sync (the caption is cloned inside the dialog, so the
-// IT/EN spans follow the same rules as the rest of the page).
+// Image lightbox: every screenshot/illustration opens enlarged with caption,
+// keyboard navigation, mobile swipe gestures and synced IT/EN language.
 function initLightbox() {
   const images = [...document.querySelectorAll('main img')].filter(
     (image) => !image.closest('a') && image.dataset.zoom !== 'off'
@@ -325,7 +364,7 @@ function initLightbox() {
   let current = 0;
   let opener = null;
 
-  const describe = (image) => `${image.alt || t('zoom.dialog')} â€” ${t('zoom.open')}`;
+  const describe = (image) => `${image.alt || t('zoom.dialog')} — ${t('zoom.open')}`;
 
   function syncLabels() {
     images.forEach((image) => image.setAttribute('aria-label', describe(image)));
@@ -347,15 +386,13 @@ function initLightbox() {
   function fit() {
     const target = overlay?.querySelector('.lightbox-image');
     if (!target || !target.naturalWidth) return;
-    const boxWidth = Math.min(window.innerWidth * 0.9, 1400);
-    const boxHeight = window.innerHeight * 0.78;
+    const isMobile = window.innerWidth <= 640;
+    const boxWidth = Math.min(window.innerWidth * (isMobile ? 0.94 : 0.88), 1400);
+    const boxHeight = window.innerHeight * (isMobile ? 0.66 : 0.78);
     const scale = Math.min(boxWidth / target.naturalWidth, boxHeight / target.naturalHeight, 2.6);
     target.style.width = `${Math.round(target.naturalWidth * scale)}px`;
     target.style.height = `${Math.round(target.naturalHeight * scale)}px`;
-    // The device screenshots are 368x448: enlarged they stay sharp with
-    // nearest-neighbour, the web screenshots are downscaled and stay smooth.
     target.classList.toggle('is-upscaled', scale > 1.02);
-    // Bigger than the viewport? The image can be opened at 100% with a click.
     const canActual = target.naturalWidth > Math.round(target.naturalWidth * scale) + 1;
     target.dataset.canActual = canActual ? '1' : '0';
     const hint = overlay.querySelector('.lightbox-hint');
@@ -383,6 +420,7 @@ function initLightbox() {
     const target = overlay.querySelector('.lightbox-image');
     target.src = source.currentSrc || source.src;
     target.alt = source.alt || '';
+    target.classList.toggle('is-dark-screen', source.classList.contains('dark-screen'));
     fit();
     if (!target.complete) target.addEventListener('load', fit, { once: true });
 
@@ -451,9 +489,11 @@ function initLightbox() {
         <figcaption class="lightbox-caption"></figcaption>
       </figure>
       <button class="lightbox-btn lightbox-close" type="button" data-lb="close">${icons.close}</button>
-      <button class="lightbox-btn lightbox-prev" type="button" data-lb="prev">${icons.prev}</button>
-      <button class="lightbox-btn lightbox-next" type="button" data-lb="next">${icons.next}</button>
-      <p class="lightbox-counter" aria-live="polite"></p>
+      <div class="lightbox-controls">
+        <button class="lightbox-btn lightbox-prev" type="button" data-lb="prev">${icons.prev}</button>
+        <p class="lightbox-counter" aria-live="polite"></p>
+        <button class="lightbox-btn lightbox-next" type="button" data-lb="next">${icons.next}</button>
+      </div>
       <p class="lightbox-hint" hidden></p>`;
     document.body.appendChild(overlay);
 
@@ -464,6 +504,28 @@ function initLightbox() {
       else if (action === 'next') step(1);
       else if (event.target.classList.contains('lightbox-image')) toggleActual();
     });
+
+    // Touch swipe gestures on mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    overlay.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    overlay.addEventListener('touchend', (event) => {
+      if (event.changedTouches.length !== 1) return;
+      const panel = overlay.querySelector('.lightbox-panel');
+      if (panel.classList.contains('is-actual')) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        step(dx < 0 ? 1 : -1);
+      } else if (dy > 80 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+        close();
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', (event) => {
       if (!overlay || overlay.hidden) return;
@@ -512,12 +574,73 @@ function initLightbox() {
   syncLabels();
 }
 
+// Scroll progress bar, floating back-to-top button and interactive card spotlight
+function initScrollFX() {
+  const header = document.getElementById('site-header');
+  let progressBar = null;
+  if (header) {
+    progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    header.appendChild(progressBar);
+  }
+
+  const topBtn = document.createElement('button');
+  topBtn.id = 'backToTop';
+  topBtn.className = 'back-to-top';
+  topBtn.type = 'button';
+  topBtn.hidden = true;
+  topBtn.setAttribute('aria-label', t('nav.top', LANG));
+  topBtn.setAttribute('title', t('nav.top', LANG));
+  topBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: REDUCED_MOTION() ? 'auto' : 'smooth' });
+  });
+  document.body.appendChild(topBtn);
+
+  let ticking = false;
+  const updateScroll = () => {
+    ticking = false;
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && maxScroll > 0) {
+      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    const showTop = scrollY > 420;
+    if (topBtn.hidden === showTop) {
+      topBtn.hidden = !showTop;
+    }
+    header?.classList.toggle('is-scrolled', scrollY > 12);
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  }, { passive: true });
+  updateScroll();
+
+  // Subtle interactive radial spotlight on cards (fine-pointer devices only)
+  if (!REDUCED_MOTION() && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.card, .stat, .link-card').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+        el.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+      }, { passive: true });
+    });
+  }
+}
+
 function init() {
   initTabs();
   initNav();
   initCounters();
   initReveals();
   initLightbox();
+  initScrollFX();
   applyLang();
   applyTheme();
 }
