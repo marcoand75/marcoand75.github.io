@@ -27,7 +27,7 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-section="ai">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -64,6 +64,7 @@
 
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Pipeline &amp; Stack locale · Zero Cloud</span><span class="en">Local Pipelines &amp; Stack · Zero Cloud</span></span>
       <h1><span class="it">AI Locale</span><span class="en">Local AI</span></h1>
       <p class="lead">
         <span class="it">LLM, generazione immagini, training e rilevamento eseguiti in locale, sul proprio hardware: ComfyUI, YOLOX, modelli quantizzati, pipeline on-device.</span>
@@ -87,6 +88,99 @@
     </div>
   </section>
 
+  <!-- ===== PIPELINE INTERATTIVE ===== -->
+  <section id="pipeline" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Architettura delle pipeline</span><span class="en">Pipeline architecture</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Seleziona una pipeline per esplorare i quattro stadi dall'input al risultato finale, interamente su GPU/CPU locali.</span><span class="en">Select a pipeline to inspect the four stages from input to final output, running entirely on local GPU/CPU.</span></p>
+    </div>
+
+    <div class="pipeline-box reveal" data-pipeline>
+      <div class="tab-bar" role="tablist" aria-label="Pipeline AI locali">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="pipe-gen" id="pipebtn-gen" type="button" data-pipe-btn="gen"><span class="it">1. Generazione immagini</span><span class="en">1. Image generation</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-vis" id="pipebtn-vis" type="button" data-pipe-btn="vis"><span class="it">2. Visione &amp; Tracking</span><span class="en">2. Vision &amp; Tracking</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-voice" id="pipebtn-voice" type="button" data-pipe-btn="voice"><span class="it">3. Voce &amp; LLM Offline</span><span class="en">3. Offline Voice &amp; LLM</span></button>
+      </div>
+
+      <div class="tab-panel active" role="tabpanel" id="pipe-gen" aria-labelledby="pipebtn-gen" data-pipe-panel="gen">
+        <div class="pipeline-stages">
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">01 · Input</span>
+            <b><span class="it">Prompt &amp; Grafo a nodi</span><span class="en">Prompt &amp; Node graph</span></b>
+            <p><span class="it">Composizione parametrica in ComfyUI o tramite Studio UI e API REST.</span><span class="en">Parametric composition in ComfyUI or via Studio UI and REST API.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">02 · Runtime</span>
+            <b>GGUF / CUDA</b>
+            <p><span class="it">Modelli quantizzati (es. Jeveration, MiniMax) caricati su VRAM consumer.</span><span class="en">Quantized models (e.g. Jeveration, MiniMax) loaded onto consumer VRAM.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">03 · Inference</span>
+            <b><span class="it">Elaborazione locale</span><span class="en">Local processing</span></b>
+            <p><span class="it">Generazione 512×512 in ~1s (Jeveration) o orchestrazione multi-nodo.</span><span class="en">512×512 generation in ~1s (Jeveration) or multi-node orchestration.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">04 · Output</span>
+            <b><span class="it">Asset senza cloud</span><span class="en">Cloud-free assets</span></b>
+            <p><span class="it">Immagini salvate in locale con metadati e parametri riproducibili.</span><span class="en">Images saved locally with reproducible parameters and metadata.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="pipe-vis" aria-labelledby="pipebtn-vis" data-pipe-panel="vis" hidden>
+        <div class="pipeline-stages">
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">01 · Capture</span>
+            <b><span class="it">Acquisizione frame</span><span class="en">Frame capture</span></b>
+            <p><span class="it">Stream video o camera in tempo reale pre-processato con OpenCV.</span><span class="en">Real-time video or camera stream pre-processed with OpenCV.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">02 · Model</span>
+            <b>YOLOX Custom</b>
+            <p><span class="it">Modelli addestrati su dataset etichettati ad hoc ed esportati in ONNX.</span><span class="en">Models trained on custom labeled datasets and exported to ONNX.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">03 · Tracking</span>
+            <b>ByteTrack RT</b>
+            <p><span class="it">Associazione persistente degli ID tra frame consecutivi a bassa latenza.</span><span class="en">Persistent ID association across consecutive frames at low latency.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">04 · Actuation</span>
+            <b><span class="it">Telemetria &amp; Arduino</span><span class="en">Telemetry &amp; Arduino</span></b>
+            <p><span class="it">Eventi inviati a dashboard locali o attuatori hardware via seriale.</span><span class="en">Events dispatched to local dashboards or hardware actuators over serial.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="pipe-voice" aria-labelledby="pipebtn-voice" data-pipe-panel="voice" hidden>
+        <div class="pipeline-stages">
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">01 · Audio In</span>
+            <b>STT Offline</b>
+            <p><span class="it">Trascrizione vocale locale tramite sherpa-onnx e LFM3-Omni.</span><span class="en">Local speech transcription via sherpa-onnx and LFM3-Omni.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">02 · Reasoning</span>
+            <b>llama.cpp / GGUF</b>
+            <p><span class="it">Server C#/.NET o client Android con modelli quantizzati in RAM/VRAM.</span><span class="en">C#/.NET server or Android client running quantized models in RAM/VRAM.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">03 · Voice Out</span>
+            <b>TTS Locale</b>
+            <p><span class="it">Sintesi vocale offline a bassa latenza senza chiamate esterne.</span><span class="en">Low-latency offline voice synthesis with zero external API calls.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">04 · Interface</span>
+            <b>API /v1 &amp; ESP32</b>
+            <p><span class="it">Endpoint OpenAI-compatible per dashboard web, app mobile e Sparky.</span><span class="en">OpenAI-compatible endpoint for web dashboards, mobile apps and Sparky.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="generative" class="wrap">
     <div class="section-head reveal">
       <div>
@@ -97,11 +191,11 @@
     <div class="gallery g2 reveal-stagger">
       <figure class="shot">
         <img src="assets/img/sticker-comfyui-grafo.jpg" alt="Grafo a nodi di un workflow ComfyUI">
-        <figcaption><span class="it">ComfyUI: grafo a nodi per workflow di generazione.</span><span class="en">ComfyUI: node graph for generation workflows.</span></figcaption>
+        <figcaption><span class="it">Workflow modulare in ComfyUI: nodi collegati per conditioning, sampling e controllo di stile in locale.</span><span class="en">Modular ComfyUI workflow: linked nodes for local conditioning, sampling and style control.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/sticker-generazione-immagini.jpg" alt="Generazione di immagini con modelli AI locali">
-        <figcaption><span class="it">Generazione immagini con modelli locali: prompt, parametri e risultati senza cloud.</span><span class="en">Image generation with local models: prompts, parameters and results without the cloud.</span></figcaption>
+        <figcaption><span class="it">Generazione visiva da prompt e parametri controllati interamente sulla GPU di casa, senza cloud.</span><span class="en">Visual generation from prompts and parameters controlled entirely on local GPU, with no cloud.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -131,18 +225,18 @@
         </div>
       </article>
     </div>
-    <div class="gallery g2 reveal-stagger">
+    <div class="gallery reveal-stagger">
       <figure class="shot">
         <img src="assets/img/sticker-training-yolox.jpg" alt="Training di un modello YOLOX su dataset personale">
-        <figcaption><span class="it">Training di modelli YOLOX su dataset personali, dal labeling alle metriche.</span><span class="en">YOLOX model training on custom datasets, from labeling to metrics.</span></figcaption>
+        <figcaption><span class="it">Training YOLOX su dataset personalizzati: etichettatura, curve di loss, metriche mAP e checkpoint.</span><span class="en">YOLOX training on custom datasets: labeling, loss curves, mAP metrics and checkpoints.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/sticker-detection-tracking.jpg" alt="Rilevamento in tempo reale con tracking degli oggetti">
-        <figcaption><span class="it">Rilevamento in tempo reale con tracking: ogni oggetto seguito frame per frame.</span><span class="en">Real-time detection with tracking: every object followed frame by frame.</span></figcaption>
+        <figcaption><span class="it">Inferenza e tracking multi-oggetto frame per frame con confidenza e ID persistenti.</span><span class="en">Frame-by-frame inference and multi-object tracking with live confidence scores and persistent IDs.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/sticker-arduino.jpg" alt="Scheda Arduino per il controllo di sensori e attuatori">
-        <figcaption><span class="it">Controllo hardware con Arduino: sensori e attuatori pilotati dal codice.</span><span class="en">Hardware control with Arduino: sensors and actuators driven by code.</span></figcaption>
+        <figcaption><span class="it">Integrazione Arduino: rilevamenti AI trasformati in segnali per sensori e attuatori fisici.</span><span class="en">Arduino integration: AI detections translated into signals for physical sensors and actuators.</span></figcaption>
       </figure>
     </div>
   </section>

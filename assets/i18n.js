@@ -118,6 +118,7 @@ const DICT = {
     "nf.lead": "L'indirizzo non corrisponde a nessuna pagina di questo sito.",
     "nf.home": "Torna alla home",
     "nav.top": "Torna su",
+    "filter.showing": "Visibili:",
   },
   en: {
     "nav.label": "Primary navigation",
@@ -237,6 +238,7 @@ const DICT = {
     "nf.lead": "This address does not match any page of the site.",
     "nf.home": "Back to home",
     "nav.top": "Back to top",
+    "filter.showing": "Showing:",
   },
 };
 

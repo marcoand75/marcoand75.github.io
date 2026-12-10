@@ -27,7 +27,7 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-section="dossier">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -64,6 +64,7 @@
 
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Dossier tecnici · Architetture private</span><span class="en">Technical dossiers · Private architectures</span></span>
       <h1><span class="it">Progetti riservati</span><span class="en">Private projects</span></h1>
       <p class="lead">
         <span class="it">Lavori reali, sviluppati per uso personale o per piccole aziende: descritti in forma anonima, senza nomi e senza link ai repository. Specifiche tecniche complete qui.</span>
@@ -89,64 +90,58 @@
   <section id="aree" class="wrap">
     <div class="section-head reveal">
       <div>
-        <h2><span class="it">Aree di lavoro riservate</span><span class="en">Private work areas</span></h2>
+        <h2><span class="it">Dossier riservati</span><span class="en">Private dossiers</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Sei macro-aree con progetti specifici, ognuna con stack e scopo definiti. I dettagli tecnici appartengono ai progetti reali, non ai repository pubblici.</span><span class="en">Six macro-areas with specific projects, each with defined stack and purpose. Technical details belong to real projects, not public repositories.</span></p>
+      <p class="section-lead"><span class="it">Sei macro-aree con progetti specifici, identificate tramite codice dossier, architettura e stack operativo.</span><span class="en">Six macro-areas with specific projects, identified by dossier code, architecture and operational stack.</span></p>
     </div>
     <div class="grid g3 reveal-stagger">
 
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-01 // AI-LOCAL</span><span class="dossier-stamp">Offline</span></div>
         <h3><span class="it">Piattaforme AI locali</span><span class="en">Local AI platforms</span></h3>
-        <p><span class="it">Web app locale per prompt, modelli e cache di inferenza: stack TypeScript + Node, backend llama.cpp, esecuzione offline.</span><span class="en">Local web app for prompts, models and inference caching: TypeScript + Node stack, llama.cpp backend, offline execution.</span></p>
+        <p><span class="it">Web app locale per prompt, modelli e cache di inferenza: stack TypeScript + Node, backend llama.cpp, esecuzione interamente offline.</span><span class="en">Local web app for prompts, models and inference caching: TypeScript + Node stack, llama.cpp backend, fully offline execution.</span></p>
         <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">llama.cpp</span><span class="chip">offline</span></div>
-        <div class="cta" style="margin-top:14px">
-          <a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a>
-        </div>
+        <div class="cta"><a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a></div>
       </article>
 
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-02 // CV-EDGE</span><span class="dossier-stamp">Realtime</span></div>
         <h3><span class="it">Visione artificiale e rilevamento</span><span class="en">Computer vision and detection</span></h3>
-        <p><span class="it">Pipeline di rilevamento in tempo reale: frame acquisition, training custom, inferenza on-device, visualizzazione risultati.</span><span class="en">Real-time detection pipeline: frame acquisition, custom training, on-device inference, result visualization.</span></p>
+        <p><span class="it">Pipeline di rilevamento in tempo reale: frame acquisition, training custom, inferenza on-device e visualizzazione risultati.</span><span class="en">Real-time detection pipeline: frame acquisition, custom training, on-device inference and result visualization.</span></p>
         <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span class="chip">ONNX</span></div>
-        <div class="cta" style="margin-top:14px">
-          <a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a>
-        </div>
+        <div class="cta"><a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a></div>
       </article>
 
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-03 // 3D-GIS</span><span class="dossier-stamp">WebGL</span></div>
         <h3><span class="it">Applicazioni 3D e mappe</span><span class="en">3D applications and maps</span></h3>
         <p><span class="it">Ricostruzione fotogrammetrica, visualizzatori 3D, mappe e globi navigabili in tempo reale su desktop e browser.</span><span class="en">Photogrammetry reconstruction, 3D viewers, navigable real-time maps and globes on desktop and browser.</span></p>
         <div class="chips"><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip"><span class="it">Fotogrammetria</span><span class="en">Photogrammetry</span></span><span class="chip">GIS</span></div>
-        <div class="cta" style="margin-top:14px">
-          <a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a>
-        </div>
+        <div class="cta"><a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a></div>
       </article>
 
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-04 // GODOT-SIM</span><span class="dossier-stamp">3D Engine</span></div>
         <h3><span class="it">Game development</span><span class="en">Game development</span></h3>
-        <p><span class="it">Progetto di gioco sportivo 2D/3D con Godot: fisica, IA avversaria, editor scenari, build multipiattaforma.</span><span class="en">2D/3D sports game on Godot: physics, opponent AI, scenario editor, multi-platform builds.</span></p>
+        <p><span class="it">Progetto di gioco sportivo 2D/3D con Godot: fisica, IA avversaria, editor scenari e build multipiattaforma.</span><span class="en">2D/3D sports game on Godot: physics, opponent AI, scenario editor and multi-platform builds.</span></p>
         <div class="chips"><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Game AI</span><span class="chip">Shaders</span></div>
-        <div class="cta" style="margin-top:14px">
-          <a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a>
-        </div>
+        <div class="cta"><a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a></div>
       </article>
 
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-05 // DATA-OPS</span><span class="dossier-stamp">Internal</span></div>
         <h3><span class="it">Gestione dati e web app</span><span class="en">Data management and web apps</span></h3>
-        <p><span class="it">Piattaforme di gestione per uso personale e piccola impresa: backend dedicato, frontend web, persistenza locale.</span><span class="en">Management platforms for personal and small business use: dedicated backend, web frontend, local persistence.</span></p>
+        <p><span class="it">Piattaforme di gestione per uso personale e piccola impresa: backend dedicato, frontend web e persistenza locale.</span><span class="en">Management platforms for personal and small business use: dedicated backend, web frontend and local persistence.</span></p>
         <div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">REST</span><span class="chip"><span class="it">Database locale</span><span class="en">Local database</span></span></div>
-        <div class="cta" style="margin-top:14px">
-          <a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a>
-        </div>
+        <div class="cta"><a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a></div>
       </article>
 
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-06 // WIN-AUTO</span><span class="dossier-stamp">Desktop</span></div>
         <h3><span class="it">Tool desktop e automazione</span><span class="en">Desktop tools and automation</span></h3>
-        <p><span class="it">Utility Windows per cattura schermo e streaming, bot di automazione, strumenti di monitoraggio: risolvono problemi ripetitivi in pochi megabyte.</span><span class="en">Windows utilities for screen capture and streaming, automation bots, monitoring tools: solve repetitive problems in a few megabytes.</span></p>
+        <p><span class="it">Utility Windows per cattura schermo e streaming, bot di automazione e monitoraggio: risolvono problemi ripetitivi in pochi megabyte.</span><span class="en">Windows utilities for screen capture and streaming, automation bots and monitoring: solve repetitive problems in a few megabytes.</span></p>
         <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">Streaming</span><span class="chip">Bot</span></div>
-        <div class="cta" style="margin-top:14px">
-          <a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a>
-        </div>
+        <div class="cta"><a class="btn primary sm" href="mailto:marcoand75@gmail.com"><span class="it">Dettagli</span><span class="en">Details</span></a></div>
       </article>
 
     </div>

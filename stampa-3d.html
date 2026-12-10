@@ -27,7 +27,7 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-section="hardware">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -64,6 +64,7 @@
 
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Evoluzione Hardware · Prototipi &amp; Industriali</span><span class="en">Hardware Evolution · Prototypes &amp; Industrial</span></span>
       <h1><span class="it">Stampa 3D</span><span class="en">3D Printing</span></h1>
       <p class="lead">
         <span class="it">Prodotti commercializzati: kit venduti con manuali di assemblaggio e firmware custom su base Arduino. Dalle prime 3D1 con parti autostampate alle stampanti industriali ZEUS, SDM 3D, Core 300 e XXL.</span>
@@ -77,12 +78,81 @@
         <span class="badge"><b>Arduino</b></span>
         <span class="badge"><b>CAD</b></span>
         <span class="badge"><b>ZEUS</b></span>
-        <span class="badge"><b>XXL</b></span>
+        <span class="badge"><b>XXL 1 m³</b></span>
       </div>
     </div>
     <div class="hero-face-wrap reveal" style="transition-delay:.15s">
       <div class="hero-face-frame">
         <img src="assets/img/sticker-3d1-pro.jpg" alt="Stampante 3D1 PRO: vista del prototipo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP HARDWARE ===== -->
+  <section id="evoluzione" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Roadmap hardware</span><span class="en">Hardware roadmap</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Quattro generazioni meccaniche: dal telaio autostampato sperimentale alla produzione industriale in collaborazione meccatronica.</span><span class="en">Four mechanical generations: from experimental self-printed frames to industrial production with mechatronics partners.</span></p>
+    </div>
+    <div class="roadmap reveal-stagger">
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">GEN 01</span><span class="chip">3D1</span></div>
+        <h3><span class="it">Parti autostampate</span><span class="en">Self-printed parts</span></h3>
+        <p><span class="it">Primo prototipo replicabile su base Arduino con giunti stampati in FDM.</span><span class="en">First replicable Arduino-based prototype using FDM printed structural joints.</span></p>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">GEN 02</span><span class="chip">3D1 PRO</span></div>
+        <h3><span class="it">Telaio a profilati</span><span class="en">Aluminum frame</span></h3>
+        <p><span class="it">Passaggio ai profilati di alluminio e ottimizzazione del firmware di movimento.</span><span class="en">Upgrade to aluminum extrusions and motion firmware tuning.</span></p>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">GEN 03</span><span class="chip is-accent">3D2 PRO · Kit</span></div>
+        <h3><span class="it">Base integrata SDM 3D</span><span class="en">SDM 3D integrated base</span></h3>
+        <p><span class="it">Elettronica integrata, display dedicato e manualistica completa per kit di montaggio.</span><span class="en">Integrated electronics, dedicated display and full assembly manuals for kits.</span></p>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">GEN 04</span><span class="chip is-teal">Industrial</span></div>
+        <h3>Core 300 · ZEUS · XXL</h3>
+        <p><span class="it">Camera chiusa, telai professionali e grande formato fino a 1 m³ di volume.</span><span class="en">Enclosed chamber, professional frames and large format up to 1 m³ volume.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== COMPARAZIONE SCALA ===== -->
+  <section id="scala" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Scala costruttiva e architetture</span><span class="en">Build scale &amp; architectures</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Progressione dell'inviluppo costruttivo e della robustezza meccanica tra i modelli prototipo e commerciali.</span><span class="en">Progression of build envelope and mechanical rigidity from prototypes to commercial machines.</span></p>
+    </div>
+    <div class="scale-chart reveal">
+      <div class="scale-row">
+        <div class="scale-label"><b>3D1 / 3D1 PRO</b><span><span class="it">Telaio aperto · Kit Arduino</span><span class="en">Open frame · Arduino kit</span></span></div>
+        <div class="scale-track" role="progressbar" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100" aria-label="Scala 3D1"><div class="scale-fill" style="width:28%"></div></div>
+        <div class="scale-val">GEN 1–2</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label"><b>3D2 PRO (SDM 3D)</b><span><span class="it">Base integrata · Kit commerciale</span><span class="en">Integrated base · Commercial kit</span></span></div>
+        <div class="scale-track" role="progressbar" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100" aria-label="Scala 3D2 PRO"><div class="scale-fill" style="width:46%"></div></div>
+        <div class="scale-val">GEN 3</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label"><b>Core 300</b><span><span class="it">Telaio chiuso compatto · SDM 3D</span><span class="en">Compact enclosed frame · SDM 3D</span></span></div>
+        <div class="scale-track" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Scala Core 300"><div class="scale-fill" style="width:64%"></div></div>
+        <div class="scale-val">CORE</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label"><b>ZEUS</b><span><span class="it">Camera chiusa industriale</span><span class="en">Industrial enclosed chamber</span></span></div>
+        <div class="scale-track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Scala ZEUS"><div class="scale-fill" style="width:82%"></div></div>
+        <div class="scale-val">PRO</div>
+      </div>
+      <div class="scale-row">
+        <div class="scale-label"><b>XXL</b><span><span class="it">Grande formato industriale</span><span class="en">Industrial large format</span></span></div>
+        <div class="scale-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Scala XXL"><div class="scale-fill" style="width:100%"></div></div>
+        <div class="scale-val">1 m³</div>
       </div>
     </div>
   </section>
@@ -101,7 +171,7 @@
         <div class="chips"><span class="chip">Arduino</span><span class="chip">FDM</span><span class="chip"><span class="it">Prototipo</span><span class="en">Prototype</span></span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-3d1.jpg" alt="Stampante 3D1 con parti autostampate">
-          <figcaption><span class="it">Prima 3D1: parti autostampate e meccanica iniziale.</span><span class="en">First 3D1: self-printed parts and initial mechanics.</span></figcaption>
+          <figcaption><span class="it">3D1: prime meccaniche con giunti autostampati e movimentazione guidata da Arduino.</span><span class="en">3D1: early mechanics with self-printed joints and Arduino-driven motion control.</span></figcaption>
         </div>
         <div class="cta" style="margin-top:14px"><a class="btn primary sm" href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
@@ -111,7 +181,7 @@
         <div class="chips"><span class="chip">Arduino</span><span class="chip"><span class="it">Profilati</span><span class="en">Extrusions</span></span><span class="chip">Kit</span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-3d1-pro.jpg" alt="Stampante 3D1 PRO con struttura a profili">
-          <figcaption><span class="it">Versione PRO: profili in alluminio e rifiniture meccaniche.</span><span class="en">PRO version: aluminum profiles and mechanical refinements.</span></figcaption>
+          <figcaption><span class="it">3D1 PRO: struttura irrigidita con profilati in alluminio e taratura fine degli assi.</span><span class="en">3D1 PRO: rigid aluminum extrusion structure and fine axis calibration.</span></figcaption>
         </div>
         <div class="cta" style="margin-top:14px"><a class="btn primary sm" href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
@@ -121,7 +191,7 @@
         <div class="chips"><span class="chip">SDM 3D</span><span class="chip">Arduino</span><span class="chip"><span class="it">Manuale kit</span><span class="en">Kit manual</span></span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-3d2-pro.jpg" alt="Stampante 3D2 PRO con struttura a profili">
-          <figcaption><span class="it">Seconda versione PRO: base integrata e interfaccia SDM 3D.</span><span class="en">Second PRO version: integrated base and SDM 3D interface.</span></figcaption>
+          <figcaption><span class="it">3D2 PRO: elettronica integrata alla base, pannello SDM 3D e kit pronto per il montaggio.</span><span class="en">3D2 PRO: base-integrated electronics, SDM 3D display and ready-to-assemble kit.</span></figcaption>
         </div>
         <div class="cta" style="margin-top:14px"><a class="btn primary sm" href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
@@ -131,7 +201,7 @@
         <div class="chips"><span class="chip">CAD</span><span class="chip"><span class="it">Tolleranze</span><span class="en">Tolerances</span></span><span class="chip">STL / STEP</span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-progettazione-cad.jpg" alt="Progettazione CAD di un componente da stampare">
-          <figcaption><span class="it">Progettazione CAD: dal modello parametrico al pezzo stampato.</span><span class="en">CAD design: from parametric model to printed part.</span></figcaption>
+          <figcaption><span class="it">Dal modello parametrico 3D alla verifica dimensionale con calibro prima della stampa.</span><span class="en">From parametric 3D model to caliper dimensional check before printing.</span></figcaption>
         </div>
         <div class="cta" style="margin-top:14px"><a class="btn primary sm" href="https://github.com/marcoand75" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
@@ -152,7 +222,7 @@
         <div class="chips"><span class="chip"><span class="it">Camera chiusa</span><span class="en">Enclosed</span></span><span class="chip"><span class="it">Industriale</span><span class="en">Industrial</span></span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-zeus.jpg" alt="Stampante industriale ZEUS per filamento">
-          <figcaption><span class="it">Stampante ZEUS: struttura chiusa per uso professionale.</span><span class="en">ZEUS printer: enclosed structure for professional use.</span></figcaption>
+          <figcaption><span class="it">ZEUS: camera chiusa a temperatura controllata per materiali tecnici e produzioni continue.</span><span class="en">ZEUS: temperature-controlled enclosed chamber for engineering filaments and continuous production.</span></figcaption>
         </div>
       </article>
       <article class="card">
@@ -161,7 +231,7 @@
         <div class="chips"><span class="chip">SDM 3D</span><span class="chip">Core 300</span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-core300.jpg" alt="Stampante Core 300 per stampa industriale">
-          <figcaption><span class="it">Stampante Core 300: telaio compatto e chiuso.</span><span class="en">Core 300 printer: compact enclosed frame.</span></figcaption>
+          <figcaption><span class="it">Core 300: telaio chiuso compatto della serie SDM 3D pensato per precisione e ripetibilità.</span><span class="en">Core 300: compact enclosed SDM 3D frame engineered for precision and repeatability.</span></figcaption>
         </div>
       </article>
       <article class="card">
@@ -170,7 +240,7 @@
         <div class="chips"><span class="chip">1 m³</span><span class="chip"><span class="it">Grande formato</span><span class="en">Large format</span></span></div>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-xxl.jpg" alt="Stampante XXL per pezzi di grandi dimensioni">
-          <figcaption><span class="it">Stampante XXL: area di stampa fino a 1 m³.</span><span class="en">XXL printer: build volume up to 1 m³.</span></figcaption>
+          <figcaption><span class="it">XXL: area utile fino a 1 m³ per prototipi su scala reale e componenti industriali.</span><span class="en">XXL: build envelope up to 1 m³ for full-scale prototypes and large industrial components.</span></figcaption>
         </div>
       </article>
     </div>

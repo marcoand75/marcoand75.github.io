@@ -27,7 +27,7 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-section="projects">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -65,6 +65,7 @@
   <!-- ===== HERO ===== -->
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Catalogo filtrabile · 2025–2026</span><span class="en">Filterable catalog · 2025–2026</span></span>
       <h1><span class="it">Progetti</span><span class="en">Public</span><span class="accent"> <span class="it">pubblici</span><span class="en">projects</span></span></h1>
       <p class="lead">
         <span class="it">Sette repository pubbliche su GitHub, ognuna con descrizione, linguaggio principale e licenza. I link portano al repository e, quando esiste, al sito di progetto pubblicato su GitHub Pages.</span>
@@ -82,18 +83,61 @@
     </div>
   </section>
 
-  <!-- ===== PROGETTI ===== -->
-  <section id="progetti" class="wrap">
+  <!-- ===== ROADMAP RILASCI ===== -->
+  <section id="timeline" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Cronologia dei rilasci</span><span class="en">Release timeline</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Dal primo launcher desktop del 2025 ai sistemi AI, robotica ESP32 e compressione semantica del 2026.</span><span class="en">From the first 2025 desktop launcher to 2026 AI systems, ESP32 robotics and semantic compression.</span></p>
+    </div>
+    <div class="roadmap reveal-stagger">
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">2025</span><span class="chip">Desktop</span></div>
+        <h3>QuickLaunch</h3>
+        <p><span class="it">Popup WinForms su barra applicazioni con personalizzazione JSON e sito dedicato.</span><span class="en">Taskbar WinForms popup launcher with JSON styling and dedicated project site.</span></p>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">2026 · Q1</span><span class="chip">C# Local</span></div>
+        <h3><span class="it">Desktop &amp; Offline AI</span><span class="en">Desktop &amp; Offline AI</span></h3>
+        <p><span class="it">Lego Mosaic Creator (CIELab + dithering) e AI Chatbot Offline con LLamaSharp.</span><span class="en">Lego Mosaic Creator (CIELab + dithering) and AI Chatbot Offline powered by LLamaSharp.</span></p>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">2026 · Q2</span><span class="chip is-accent">Hardware &amp; Voice</span></div>
+        <h3>Sparky &amp; VoiceServer</h3>
+        <p><span class="it">Robot ESP32-S3 AMOLED con 56 espressioni e server vocale .NET self-hosted.</span><span class="en">ESP32-S3 AMOLED robot with 56 expressions and self-hosted .NET voice server.</span></p>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">2026 · Q3–Q4</span><span class="chip is-cyan">GenAI &amp; LSC</span></div>
+        <h3>Jeveration &amp; LLM Wiki</h3>
+        <p><span class="it">Generazione immagini locale CUDA ~1s e protocollo semantico LSC / HDLF.</span><span class="en">Local CUDA image generation in ~1s and LSC / HDLF semantic compression protocol.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PROGETTI FILTRABILI ===== -->
+  <section id="progetti" class="wrap" data-filter-group data-filter-target="#projectsGrid">
     <div class="section-head reveal">
       <div>
         <h2><span class="it">Tutti i progetti</span><span class="en">All projects</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Ordinati dal più recente. Linguaggio, licenza e anno dal repository GitHub.</span><span class="en">Ordered from the most recent. Language, license and year from the GitHub repository.</span></p>
+      <p class="section-lead"><span class="it">Filtra per categoria, linguaggio o presenza di un sito di progetto dedicato.</span><span class="en">Filter by category, language or dedicated project website.</span></p>
     </div>
 
-    <div class="grid g2 reveal-stagger">
+    <div class="filter-wrap reveal">
+      <div class="filter-bar" role="group" aria-label="Filtra progetti">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true"><span class="it">Tutti</span><span class="en">All</span></button>
+        <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; LLM</button>
+        <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Embedded / Hardware</button>
+        <button class="filter-btn" type="button" data-filter="desktop" aria-pressed="false">Desktop C#</button>
+        <button class="filter-btn" type="button" data-filter="live" aria-pressed="false"><span class="it">Con sito web</span><span class="en">With website</span></button>
+      </div>
+      <span class="filter-meta"><span data-i18n="filter.showing">Visibili:</span> <b data-filter-count aria-live="polite">7 / 7</b></span>
+    </div>
 
-      <article class="card">
+    <div id="projectsGrid" class="grid g2 reveal-stagger">
+
+      <article class="card" data-tags="ai,live">
         <h3>Jeveration Studio</h3>
         <p><span class="it">Manager locale per il modello text-to-image Jeveration: Studio UI, launcher di setup con checklist dei requisiti, REST API e engine GGUF con CUDA. Genera immagini 512×512 in circa un secondo su GPU consumer, senza diffusion.</span><span class="en">Local manager for the Jeveration text-to-image model: Studio UI, setup launcher with a requirements checklist, REST API and GGUF engine with CUDA. Generates 512×512 images in about one second on consumer GPUs, without diffusion.</span></p>
         <div class="rows">
@@ -107,7 +151,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-tags="hardware,ai,live">
         <h3>Sparky-ESP32</h3>
         <p><span class="it">Robot da scrivania su ESP32-S3 con display AMOLED rotondo: viso animato con 56 espressioni, assistente vocale, push-to-talk, musica dall'SD, scanner BLE e web UI servita dal robot stesso. Firmware + emulatore desktop + documentazione bilingue.</span><span class="en">Desktop robot on ESP32-S3 with a round AMOLED touch display: animated face with 56 expressions, voice assistant, push-to-talk, SD music, BLE scanner and a web UI served by the robot itself. Firmware + desktop emulator + bilingual documentation.</span></p>
         <div class="rows">
@@ -121,7 +165,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-tags="ai,desktop,live">
         <h3>AiLocalVoiceServer</h3>
         <p><span class="it">Server AI vocale 100% self-hosted in C#/.NET, senza dipendenze Python: API OpenAI-compatible (/v1) e Voicebox-compatible, STT/TTS offline, app Android e dashboard web. LLM, STT e TTS tutti locali, anche su Android.</span><span class="en">100% self-hosted voice AI server in C#/.NET with no Python dependencies: OpenAI-compatible (/v1) and Voicebox-compatible APIs, offline STT/TTS, Android app and web dashboard. Local LLM, STT and TTS, including on Android.</span></p>
         <div class="rows">
@@ -135,7 +179,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-tags="desktop,live">
         <h3>QuickLaunch</h3>
         <p><span class="it">Applicazione Windows (.NET 10, WinForms) che mostra un popup con le icone dei file di una cartella sopra la taskbar, centrato sul mouse: filtro per estensione, aspetto personalizzabile via JSON, apertura con un clic.</span><span class="en">Windows application (.NET 10, WinForms) that shows a popup with the icons of a folder's files above the taskbar, centred on the mouse: extension filter, JSON-customizable look, one-click open.</span></p>
         <div class="rows">
@@ -149,7 +193,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-tags="desktop">
         <h3>Lego Mosaic Creator</h3>
         <p><span class="it">Applicazione desktop C# (Windows Forms) che trasforma un'immagine in un mosaico stile Lego: matching colore in CIELab, dithering Floyd-Steinberg, anteprima realistica e istruzioni di costruzione in HTML o testo.</span><span class="en">C# desktop application (Windows Forms) that turns an image into a Lego-style mosaic: CIELab colour matching, Floyd-Steinberg dithering, realistic preview and building instructions in HTML or plain text.</span></p>
         <div class="rows">
@@ -162,7 +206,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-tags="ai,desktop">
         <h3>AI Chatbot Offline</h3>
         <p><span class="it">Chatbot desktop Windows Forms (C#) con LLamaSharp: modelli GGUF eseguiti interamente in locale, streaming token-per-token, parametri di inferenza regolabili a runtime, supporto specifico Gemma 2 e monitoraggio CPU/RAM.</span><span class="en">Windows Forms desktop chatbot (C#) with LLamaSharp: GGUF models running fully locally, token-per-token streaming, runtime-adjustable inference parameters, specific Gemma 2 support and CPU/RAM monitoring.</span></p>
         <div class="rows">
@@ -175,7 +219,7 @@
         </div>
       </article>
 
-      <article class="card card-wide">
+      <article class="card card-wide" data-tags="ai,live">
         <h3>LLM Wiki &amp; LSC</h3>
         <p><span class="it">Protocollo LLM Semantic Compression (LSC) e formato HDLF: trascodifica del linguaggio naturale in nodi logici simbolici per basi di conoscenza e memoria di agenti. Target di risparmio token 60-65%, integrità zero-loss target, prompt encoder/decoder e sito bilingue IT/EN.</span><span class="en">LLM Semantic Compression (LSC) protocol and HDLF format: transcoding natural language into symbolic logical nodes for knowledge bases and agent memory. 60-65% token savings target, zero-loss integrity target, encoder/decoder prompts and a bilingual IT/EN site.</span></p>
         <div class="rows">
@@ -203,31 +247,31 @@
     <div class="gallery reveal-stagger">
       <figure class="shot">
         <img class="dark-screen fit-contain" src="assets/img/sparky-face.png" alt="Il viso animato di Sparky sul display AMOLED">
-        <figcaption><span class="it">Sparky-ESP32 — il viso sul display AMOLED 368×448.</span><span class="en">Sparky-ESP32 — the face on the 368×448 AMOLED display.</span></figcaption>
+        <figcaption><span class="it">Sparky-ESP32 — viso espressivo sul display AMOLED touch 368×448.</span><span class="en">Sparky-ESP32 — expressive face on the 368×448 AMOLED touch display.</span></figcaption>
       </figure>
       <figure class="shot">
         <img class="dark-screen fit-top" src="assets/img/voiceserver-dashboard.png" alt="Dashboard web di AiLocalVoiceServer">
-        <figcaption><span class="it">AiLocalVoiceServer — dashboard web del server vocale.</span><span class="en">AiLocalVoiceServer — voice server web dashboard.</span></figcaption>
+        <figcaption><span class="it">AiLocalVoiceServer — stato motori CUDA, VRAM e servizi STT/TTS nella dashboard locale.</span><span class="en">AiLocalVoiceServer — CUDA engine status, VRAM and STT/TTS services in the local dashboard.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/jeveration-fox.webp" alt="Volpe generata in locale da Jeveration Studio">
-        <figcaption><span class="it">Jeveration Studio — volpe nella neve, generata in locale.</span><span class="en">Jeveration Studio — fox in the snow, generated locally.</span></figcaption>
+        <figcaption><span class="it">Volpe nella neve generata su GPU locale in ~1s con Jeveration Studio (512×512).</span><span class="en">Fox in the snow generated on a local GPU in ~1s with Jeveration Studio (512×512).</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/jeveration-lighthouse.webp" alt="Faro generato in locale da Jeveration Studio">
-        <figcaption><span class="it">Jeveration Studio — faro al tramonto.</span><span class="en">Jeveration Studio — lighthouse at sunset.</span></figcaption>
+        <figcaption><span class="it">Faro al tramonto: resa luce calda e contrasto da prompt testuale offline.</span><span class="en">Lighthouse at sunset: warm lighting and contrast from an offline text prompt.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/jeveration-pine.webp" alt="Pino solitario generato in locale da Jeveration Studio">
-        <figcaption><span class="it">Jeveration Studio — pino solitario all'alba.</span><span class="en">Jeveration Studio — lone pine tree at dawn.</span></figcaption>
+        <figcaption><span class="it">Pino solitario all'alba: riflessi e cielo generati senza API diffusion esterne.</span><span class="en">Lone pine at dawn: reflections and sky generated without external diffusion APIs.</span></figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/jeveration-dragon.webp" alt="Drago in una tazza generato da Jeveration Studio">
-        <figcaption><span class="it">Jeveration Studio — piccolo drago in una tazza.</span><span class="en">Jeveration Studio — tiny dragon in a teacup.</span></figcaption>
+        <figcaption><span class="it">Piccolo drago in una tazza: micro-dettagli e texture generati interamente in locale.</span><span class="en">Tiny dragon in a teacup: fine textures and micro-details generated fully locally.</span></figcaption>
       </figure>
       <figure class="shot shot-wide">
         <img src="assets/img/llmwiki-hdlf.webp" alt="Infografica del protocollo LSC e HDLF">
-        <figcaption><span class="it">LLM Wiki — LSC &amp; HDLF: infografica del protocollo.</span><span class="en">LLM Wiki — LSC &amp; HDLF: protocol infographic.</span></figcaption>
+        <figcaption><span class="it">Protocollo LSC &amp; HDLF: pipeline di codifica simbolica con risparmio token fino al 65%.</span><span class="en">LSC &amp; HDLF protocol: symbolic encoding pipeline achieving up to 65% token reduction.</span></figcaption>
       </figure>
     </div>
   </section>

@@ -27,7 +27,7 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-section="contrib">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -65,6 +65,7 @@
   <!-- ===== HERO ===== -->
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Open Source · Upstream → Fork</span><span class="en">Open Source · Upstream → Fork</span></span>
       <h1><span class="it">Fork e</span><span class="en">Forks and</span><span class="accent"> <span class="it">contributi</span><span class="en">contributions</span></span></h1>
       <p class="lead">
         <span class="it">Fork pubblici di progetti altrui a cui ho aggiunto funzionalità: il lavoro originale resta nei repository upstream, qui trovi le mie versioni. Ogni fork linka anche il progetto da cui deriva.</span>
@@ -81,51 +82,54 @@
     </div>
   </section>
 
-  <!-- ===== FORK ===== -->
+  <!-- ===== FORK LINEAGE ===== -->
   <section id="fork" class="wrap">
     <div class="section-head reveal">
       <div>
-        <h2><span class="it">I miei fork</span><span class="en">My forks</span></h2>
+        <h2><span class="it">Diramazioni &amp; fork pubblici</span><span class="en">Lineage &amp; public forks</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Ogni scheda ha il link al fork e al repository originale.</span><span class="en">Each card links to the fork and to the original repository.</span></p>
+      <p class="section-lead"><span class="it">Ogni scheda mostra il repository upstream di origine, la diramazione personale e la piattaforma hardware di riferimento.</span><span class="en">Each card shows the upstream origin repository, the personal branch and the target hardware platform.</span></p>
     </div>
 
     <div class="grid g3 reveal-stagger">
 
-      <article class="card">
+      <article class="fork-card">
+        <div class="fork-lineage">
+          <span class="fork-up">upstream: franssjz/cpr-vcodex</span>
+          <span class="fork-down">↳ marcoand75/cpr-vcodex-steroids</span>
+        </div>
         <h3>cpr-vcodex-steroids</h3>
         <p><span class="it">Fork con funzionalità aggiuntive di CPR-VCODEX, il launcher/homebrew per console portatili. Le modifiche restano sperimentali: il progetto originale è il riferimento principale.</span><span class="en">Fork with additional functionality of CPR-VCODEX, the handheld console launcher/homebrew. My changes stay experimental: the original project is the primary reference.</span></p>
-        <div class="rows">
-          <div class="row"><span class="r-label"><span class="it">Linguaggio</span><span class="en">Language</span></span><span class="r-value mono">C</span></div>
-          <div class="row"><span class="r-label"><span class="it">Originale</span><span class="en">Upstream</span></span><span class="r-value mono">franssjz/cpr-vcodex</span></div>
-        </div>
-        <div class="cta" style="margin-top:14px">
+        <div class="chips"><span class="chip">C</span><span class="chip is-teal">Handheld</span><span class="chip">Experimental</span></div>
+        <div class="cta">
           <a class="btn primary sm" href="https://github.com/marcoand75/cpr-vcodex-steroids" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio fork</a>
           <a class="btn ghost sm" href="https://github.com/franssjz/cpr-vcodex" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
         </div>
       </article>
 
-      <article class="card">
+      <article class="fork-card">
+        <div class="fork-lineage">
+          <span class="fork-up">upstream: uxjulia/freeink-sdk</span>
+          <span class="fork-down">↳ marcoand75/freeink-sdk</span>
+        </div>
         <h3>freeink-sdk</h3>
         <p><span class="it">Fork del SDK hardware-independent per firmware di lettori e-paper. Utile come riferimento per progetti di reader su ESP32 con display a inchiostro elettronico.</span><span class="en">Fork of the hardware-independent SDK for e-paper reader firmware. Useful as a reference for ESP32 e-ink reader projects.</span></p>
-        <div class="rows">
-          <div class="row"><span class="r-label"><span class="it">Linguaggio</span><span class="en">Language</span></span><span class="r-value mono">C++</span></div>
-          <div class="row"><span class="r-label"><span class="it">Originale</span><span class="en">Upstream</span></span><span class="r-value mono">uxjulia/freeink-sdk</span></div>
-        </div>
-        <div class="cta" style="margin-top:14px">
+        <div class="chips"><span class="chip">C++</span><span class="chip is-teal">ESP32 E-Ink</span><span class="chip">SDK</span></div>
+        <div class="cta">
           <a class="btn primary sm" href="https://github.com/marcoand75/freeink-sdk" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio fork</a>
           <a class="btn ghost sm" href="https://github.com/uxjulia/freeink-sdk" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
         </div>
       </article>
 
-      <article class="card">
+      <article class="fork-card">
+        <div class="fork-lineage">
+          <span class="fork-up">upstream: ayufan/steam-deck-tools</span>
+          <span class="fork-down">↳ marcoand75/steam-deck-tools</span>
+        </div>
         <h3>steam-deck-tools</h3>
         <p><span class="it">Fork del celebre tool per Steam Deck su Windows: controllo ventola, overlay, gestione energia e Steam Controller. Mantenuto come riferimento per il controllo hardware su piattaforma Steam.</span><span class="en">Fork of the well-known Steam Deck tool for Windows: fan control, overlay, power management and Steam Controller. Kept as a reference for hardware control on the Steam platform.</span></p>
-        <div class="rows">
-          <div class="row"><span class="r-label"><span class="it">Linguaggio</span><span class="en">Language</span></span><span class="r-value mono">C#</span></div>
-          <div class="row"><span class="r-label"><span class="it">Originale</span><span class="en">Upstream</span></span><span class="r-value mono">ayufan/steam-deck-tools</span></div>
-        </div>
-        <div class="cta" style="margin-top:14px">
+        <div class="chips"><span class="chip">C#</span><span class="chip is-teal">Steam Deck</span><span class="chip">Windows</span></div>
+        <div class="cta">
           <a class="btn primary sm" href="https://github.com/marcoand75/steam-deck-tools" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio fork</a>
           <a class="btn ghost sm" href="https://github.com/ayufan/steam-deck-tools" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
         </div>

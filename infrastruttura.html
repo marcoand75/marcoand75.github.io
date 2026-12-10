@@ -27,7 +27,7 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-section="infra">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -64,6 +64,7 @@
 
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Topologia &amp; Livelli · Infrastruttura</span><span class="en">Topology &amp; Layers · Infrastructure</span></span>
       <h1><span class="it">Sistemi e reti</span><span class="en">Systems and networks</span></h1>
       <p class="lead">
         <span class="it">Infrastruttura privata e aziendale per ambito: rete e perimetro, identità e dominio, dati e database, servizi e applicazioni, accesso remoto e supporto. Ogni ambito ha regole, procedure e documentazione.</span>
@@ -90,18 +91,40 @@
   <section id="ambiti" class="wrap">
     <div class="section-head reveal">
       <div>
-        <h2><span class="it">Gli ambiti dell'infrastruttura</span><span class="en">Infrastructure areas</span></h2>
+        <h2><span class="it">Mappa dei livelli e ambiti</span><span class="en">Layer map &amp; areas</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Cinque ambiti, uno per ogni livello: dal perimetro di rete al supporto remoto. Seleziona un ambito per i dettagli.</span><span class="en">Five areas, one for each layer: from the network perimeter to remote support. Select an area for the details.</span></p>
+      <p class="section-lead"><span class="it">Cinque livelli interconnessi, dal perimetro esterno al supporto remoto: seleziona un nodo della mappa per aprire i dettagli tecnici dell'ambito.</span><span class="en">Five interconnected layers, from outer perimeter to remote support: select a map node to inspect that area's technical details.</span></p>
     </div>
 
     <div class="tabs" data-tabs>
-      <div class="tab-bar" role="tablist" aria-label="Ambiti dell'infrastruttura">
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rete" id="tabbtn-rete" type="button" data-tab="rete"><span class="it">Rete e perimetro</span><span class="en">Network and perimeter</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-identita" id="tabbtn-identita" type="button" data-tab="identita"><span class="it">Identità e dominio</span><span class="en">Identity and domain</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-dati" id="tabbtn-dati" type="button" data-tab="dati"><span class="it">Dati e database</span><span class="en">Data and databases</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-servizi" id="tabbtn-servizi" type="button" data-tab="servizi"><span class="it">Servizi e applicazioni</span><span class="en">Services and applications</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-supporto" id="tabbtn-supporto" type="button" data-tab="supporto"><span class="it">Accesso remoto e supporto</span><span class="en">Remote access and support</span></button>
+      <div class="diagram-box reveal">
+        <div class="topo-grid" role="tablist" aria-label="Ambiti dell'infrastruttura">
+          <button class="topo-node active is-active" role="tab" aria-selected="true" aria-controls="tab-rete" id="tabbtn-rete" type="button" data-tab="rete">
+            <span class="topo-layer">L1 · Perimeter</span>
+            <b><span class="it">Rete e perimetro</span><span class="en">Network and perimeter</span></b>
+            <span>pfSense · OpenWRT · VLAN · DNS</span>
+          </button>
+          <button class="topo-node" role="tab" aria-selected="false" aria-controls="tab-identita" id="tabbtn-identita" type="button" data-tab="identita">
+            <span class="topo-layer">L2 · Identity</span>
+            <b><span class="it">Identità e dominio</span><span class="en">Identity and domain</span></b>
+            <span>Active Directory · GPO · Workspace</span>
+          </button>
+          <button class="topo-node" role="tab" aria-selected="false" aria-controls="tab-dati" id="tabbtn-dati" type="button" data-tab="dati">
+            <span class="topo-layer">L3 · Storage</span>
+            <b><span class="it">Dati e database</span><span class="en">Data and databases</span></b>
+            <span>MSSQL · Postgres · 3-2-1 Restore</span>
+          </button>
+          <button class="topo-node" role="tab" aria-selected="false" aria-controls="tab-servizi" id="tabbtn-servizi" type="button" data-tab="servizi">
+            <span class="topo-layer">L4 · Services</span>
+            <b><span class="it">Servizi e applicazioni</span><span class="en">Services and applications</span></b>
+            <span>REST · Data Warehouse · PowerShell</span>
+          </button>
+          <button class="topo-node" role="tab" aria-selected="false" aria-controls="tab-supporto" id="tabbtn-supporto" type="button" data-tab="supporto">
+            <span class="topo-layer">L5 · Access</span>
+            <b><span class="it">Accesso remoto e supporto</span><span class="en">Remote access and support</span></b>
+            <span>OpenVPN · Hardening · Teleassistenza</span>
+          </button>
+        </div>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="tab-rete" aria-labelledby="tabbtn-rete" data-tab="rete">
@@ -113,7 +136,7 @@
             <div class="chips"><span class="chip">pfSense</span><span class="chip">OPNsense</span><span class="chip">NAT</span><span class="chip">DMZ</span><span class="chip">Log</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-networking-router.jpg" alt="Router e firewall: regole, WiFi e connettività sotto controllo">
-              <figcaption><span class="it">Il perimetro di rete: regole chiare su ciò che entra ed esce.</span><span class="en">The network perimeter: clear rules on what gets in and out.</span></figcaption>
+              <figcaption><span class="it">Regole di ingresso/uscita, NAT e DMZ documentate prima del deploy.</span><span class="en">Inbound/outbound rules, NAT and DMZ documented prior to deployment.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -122,7 +145,7 @@
             <div class="chips"><span class="chip">OpenWRT</span><span class="chip">VLAN</span><span class="chip">SSID</span><span class="chip">Mesh</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-openwrt-wifi.jpg" alt="OpenWRT: VLAN e SSID dedicati per ogni rete">
-              <figcaption><span class="it">VLAN e SSID dedicati: ogni dispositivo nella sua rete.</span><span class="en">VLANs and dedicated SSIDs: every device on its own network.</span></figcaption>
+              <figcaption><span class="it">Segmentazione tra LAN, ospiti e IoT tramite VLAN e SSID dedicati.</span><span class="en">Segmentation across LAN, guests and IoT via dedicated VLANs and SSIDs.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -131,7 +154,7 @@
             <div class="chips"><span class="chip">Switch</span><span class="chip">AP</span><span class="chip">DHCP</span><span class="chip"><span class="it">IP statici</span><span class="en">Static IPs</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-rete-cablata.jpg" alt="Rete cablata e wireless: switch e cablaggio ordinato">
-              <figcaption><span class="it">Cablaggio e switch: fondamenta stabili per tutta la rete.</span><span class="en">Cabling and switches: stable foundations for the whole network.</span></figcaption>
+              <figcaption><span class="it">Switch gestiti e indirizzamento statico per mantenere stabile la dorsale.</span><span class="en">Managed switches and static addressing keeping the backbone predictable.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -140,7 +163,7 @@
             <div class="chips"><span class="chip">DNS</span><span class="chip">Caching</span><span class="chip"><span class="it">Filtri</span><span class="en">Filters</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-dns.jpg" alt="DNS: nomi stabili e caching per la rete">
-              <figcaption><span class="it">Nomi stabili e caching: la rubrica della rete.</span><span class="en">Stable names and caching: the network's address book.</span></figcaption>
+              <figcaption><span class="it">Risoluzione interna stabile, caching locale e filtraggio dei domini.</span><span class="en">Stable internal name resolution, local caching and domain filtering.</span></figcaption>
             </div>
           </article>
         </div>
@@ -155,7 +178,7 @@
             <div class="chips"><span class="chip">AD</span><span class="chip">OU</span><span class="chip"><span class="it">Delega</span><span class="en">Delegation</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-networking-microsoft.jpg" alt="Dominio Microsoft: identità centralizzate e permessi delegati">
-              <figcaption><span class="it">Il dominio come nucleo: identità, gruppi e policy in un unico punto.</span><span class="en">The domain as the core: identities, groups and policies in one place.</span></figcaption>
+              <figcaption><span class="it">Foresta Active Directory strutturata in OU con deleghe esplicite.</span><span class="en">Active Directory forest structured in OUs with explicit delegations.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -164,7 +187,7 @@
             <div class="chips"><span class="chip">GPO</span><span class="chip">Hardening</span><span class="chip">Logon</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-gpo.jpg" alt="GPO: policy centralizzate su tutte le postazioni">
-              <figcaption><span class="it">Policy centralizzate: una modifica, decine di postazioni allineate.</span><span class="en">Centralized policies: one change, dozens of aligned workstations.</span></figcaption>
+              <figcaption><span class="it">Una sola policy applicata per gruppo per mantenere allineate le postazioni.</span><span class="en">A single group policy keeping dozens of workstations aligned.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -173,7 +196,7 @@
             <div class="chips"><span class="chip">File server</span><span class="chip">NTFS</span><span class="chip">Backup</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-linux-microsoft.jpg" alt="Server con Active Directory: ruoli, permessi e backup">
-              <figcaption><span class="it">Server e Active Directory: i servizi aziendali su fondamenta ordinate.</span><span class="en">Servers and Active Directory: business services on tidy foundations.</span></figcaption>
+              <figcaption><span class="it">Ruoli file e stampa su Windows Server con permessi NTFS e quote disco.</span><span class="en">File and print roles on Windows Server with granular NTFS and quotas.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -182,7 +205,7 @@
             <div class="chips"><span class="chip">Email</span><span class="chip">2FA</span><span class="chip">Drive</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-google-workspace.jpg" alt="Google Workspace: email, calendario e file aziendali">
-              <figcaption><span class="it">Collaborazione aziendale: posta, calendari e documenti sotto dominio.</span><span class="en">Business collaboration: mail, calendars and documents under one domain.</span></figcaption>
+              <figcaption><span class="it">Provisioning centralizzato, alias e 2FA integrati col dominio aziendale.</span><span class="en">Centralized provisioning, aliases and 2FA tied to the company domain.</span></figcaption>
             </div>
           </article>
         </div>
@@ -197,7 +220,7 @@
             <div class="chips"><span class="chip">E-R</span><span class="chip"><span class="it">Normalizzazione</span><span class="en">Normalization</span></span><span class="chip"><span class="it">Vincoli</span><span class="en">Constraints</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-progettazione-dati.jpg" alt="Progettazione dati: modello E-R e schema della base dati">
-              <figcaption><span class="it">Il modello dati: entità e relazioni disegnate prima del codice.</span><span class="en">The data model: entities and relationships drawn before the code.</span></figcaption>
+              <figcaption><span class="it">Schemi E-R normalizzati e vincoli referenziali definiti prima del codice.</span><span class="en">Normalized E-R schemas and referential constraints designed before coding.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -206,7 +229,7 @@
             <div class="chips"><span class="chip">T-SQL</span><span class="chip">Stored</span><span class="chip"><span class="it">Manutenzione</span><span class="en">Maintenance</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-mssql.jpg" alt="Database MSSQL per i gestionali aziendali">
-              <figcaption><span class="it">MSSQL: il gestionale su un motore relazionale manutenuto.</span><span class="en">MSSQL: business software on a maintained relational engine.</span></figcaption>
+              <figcaption><span class="it">Istanze MSSQL per gestionali con indici ottimizzati e piani di manutenzione.</span><span class="en">MSSQL instances for ERP workloads with tuned indexes and maintenance plans.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -215,7 +238,7 @@
             <div class="chips"><span class="chip">SQL</span><span class="chip"><span class="it">Migrazioni</span><span class="en">Migrations</span></span><span class="chip"><span class="it">Replica</span><span class="en">Replication</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-postgres.jpg" alt="Database Postgres per i servizi web">
-              <figcaption><span class="it">Postgres: dati open source con migrazioni riproducibili.</span><span class="en">Postgres: open source data with reproducible migrations.</span></figcaption>
+              <figcaption><span class="it">Servizi web su PostgreSQL con migrazioni versionate e piani di rollback.</span><span class="en">Web services on PostgreSQL with versioned migrations and rollback plans.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -224,7 +247,7 @@
             <div class="chips"><span class="chip">3-2-1</span><span class="chip">Retention</span><span class="chip">Restore</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-backup.jpg" alt="Backup e ripristino: copie verificate e restore testato">
-              <figcaption><span class="it">Backup testati: il ripristino è in calendario, non a memoria.</span><span class="en">Tested backups: the restore is on the calendar, not in memory.</span></figcaption>
+              <figcaption><span class="it">Strategia 3-2-1 con test periodici di ripristino per garantire i tempi RPO/RTO.</span><span class="en">3-2-1 strategy with scheduled restore drills verifying RPO/RTO targets.</span></figcaption>
             </div>
           </article>
         </div>
@@ -239,7 +262,7 @@
             <div class="chips"><span class="chip">REST</span><span class="chip">Token</span><span class="chip">Test</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-api-gestionali.jpg" alt="API gestionali: contratti chiari tra sistemi aziendali">
-              <figcaption><span class="it">Le API come contratto: chi integra sa sempre cosa aspettarsi.</span><span class="en">APIs as a contract: whoever integrates always knows what to expect.</span></figcaption>
+              <figcaption><span class="it">Contratti REST versionati e autenticazione a token tra backend e client.</span><span class="en">Versioned REST contracts and token auth bridging backends and clients.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -248,7 +271,7 @@
             <div class="chips"><span class="chip">Data warehouse</span><span class="chip">KPI</span><span class="chip">Dashboard</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-bi.jpg" alt="Business Intelligence: dashboard e KPI dai dati aziendali">
-              <figcaption><span class="it">Dalla materia prima ai numeri: decisioni su dati, non su impressioni.</span><span class="en">From raw data to numbers: decisions based on data, not impressions.</span></figcaption>
+              <figcaption><span class="it">Pipeline ETL ripetibili e dashboard KPI allineate ai dati sorgente.</span><span class="en">Repeatable ETL pipelines and KPI dashboards tied directly to source data.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -257,7 +280,7 @@
             <div class="chips"><span class="chip">PowerShell</span><span class="chip">Bash</span><span class="chip">Deploy</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-script-config.jpg" alt="Script di configurazione automatica per deploy ripetibili">
-              <figcaption><span class="it">Automazione delle procedure: la stessa configurazione, ogni volta identica.</span><span class="en">Process automation: the same configuration, identical every time.</span></figcaption>
+              <figcaption><span class="it">Script PowerShell e Bash per automatizzare setup, verifiche e deploy.</span><span class="en">PowerShell and Bash scripts automating setup, checks and deployments.</span></figcaption>
             </div>
           </article>
         </div>
@@ -272,7 +295,7 @@
             <div class="chips"><span class="chip">OpenVPN</span><span class="chip"><span class="it">Certificati</span><span class="en">Certificates</span></span><span class="chip">Split tunneling</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-openvpn.jpg" alt="VPN aziendale: accesso remoto sicuro con certificati e log">
-              <figcaption><span class="it">La rete segue chi lavora da fuori, senza abbassare i controlli.</span><span class="en">The network follows remote workers, without lowering the checks.</span></figcaption>
+              <figcaption><span class="it">Tunnel OpenVPN con certificati dedicati, split tunneling e audit sessioni.</span><span class="en">OpenVPN tunnels with per-user certificates, split tunneling and session audit.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -281,7 +304,7 @@
             <div class="chips"><span class="chip">Patch</span><span class="chip">Least privilege</span><span class="chip">Log</span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-hardening.jpg" alt="Hardening: aggiornamenti, minor privilegio e revisione dei log">
-              <figcaption><span class="it">Minor privilegio e log: la sicurezza quotidiana come abitudine.</span><span class="en">Least privilege and logs: everyday security as a habit.</span></figcaption>
+              <figcaption><span class="it">Patch pianificate, account a minimo privilegio e revisione costante dei log.</span><span class="en">Scheduled patching, least-privilege accounts and continuous log review.</span></figcaption>
             </div>
           </article>
           <article class="card">
@@ -290,7 +313,7 @@
             <div class="chips"><span class="chip">Ticket</span><span class="chip"><span class="it">Diagnostica</span><span class="en">Diagnostics</span></span><span class="chip"><span class="it">Procedure</span><span class="en">Procedures</span></span></div>
             <div class="shot" style="margin-top:14px">
               <img src="assets/img/sticker-teleassistenza.jpg" alt="Teleassistenza: supporto remoto con procedure documentate">
-              <figcaption><span class="it">Assistenza da remoto: diagnostica guidata e interventi documentati.</span><span class="en">Remote assistance: guided diagnostics and documented interventions.</span></figcaption>
+              <figcaption><span class="it">Supporto remoto tracciato con diagnostica guidata e storico interventi.</span><span class="en">Tracked remote assistance with guided diagnostics and intervention logs.</span></figcaption>
             </div>
           </article>
         </div>

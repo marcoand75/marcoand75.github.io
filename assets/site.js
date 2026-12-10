@@ -1,7 +1,7 @@
-﻿// marcoand75.github.io — shared site module
-// Progressive enhancement: navigation, language and theme are already in the
-// HTML, this file wires controls, counters, scroll reveals, tabs, lightbox,
-// reading progress, back-to-top and pointer spotlight.
+﻿// marcoand75.github.io — shared site module (SITE_STANDARD v2.0)
+// Progressive enhancement: content stays fully accessible without JS;
+// this module wires nav, i18n, theme, tabs, live filters, interactive
+// pipelines, diagram-to-tab syncing, counters, scroll reveals, lightbox & FX.
 
 import { DICT } from './i18n.js';
 
@@ -27,12 +27,8 @@ function writeStorage(key, value) {
   }
 }
 
-// The static HTML is Italian: the stored preference wins, otherwise the page
-// keeps its declared language (no automatic browser sniffing, §5.2).
 const storedLanguage = readStorage('lang');
 let LANG = storedLanguage === 'en' || storedLanguage === 'it' ? storedLanguage : 'it';
-// theme-init.js already resolved the theme in <head>; the page must not
-// override it when the script is present.
 let THEME = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
 function t(key, lang = LANG) {
@@ -145,60 +141,171 @@ function toggleTheme() {
 }
 
 function menuIconPath(open) {
-  // Solo il path cambia: il markup del bottone (icona + etichetta) resta stabile.
   return open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16';
 }
 
-// Tabs: progressive enhancement for multi-area pages. Without JS every panel
-// stays visible (the CSS hides panels only when html.js is set).
-function initTabs() {
-  const root = document.querySelector('[data-tabs]');
-  if (!root) return;
-  const buttons = [...root.querySelectorAll('.tab-btn')];
-  const panels = [...root.querySelectorAll('.tab-panel')];
-  if (!buttons.length || !panels.length) return;
-
-  const revealPanelChildren = (panel) => {
-    panel.querySelectorAll('.pending').forEach((el) => {
-      el.classList.remove('pending');
-      el.classList.add('visible');
-    });
-  };
-
-  const activate = (button, scrollTab = false) => {
-    const target = button.dataset.tab;
-    buttons.forEach((b) => {
-      const on = b === button;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', String(on));
-      b.setAttribute('tabindex', on ? '0' : '-1');
-    });
-    panels.forEach((panel) => {
-      const on = panel.dataset.tab === target;
-      panel.classList.toggle('active', on);
-      if (on) revealPanelChildren(panel);
-    });
-    if (scrollTab && button.scrollIntoView) {
-      button.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-    }
-  };
-
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => activate(button, true));
-    button.addEventListener('keydown', (event) => {
-      let next = null;
-      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
-      else if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = buttons.length - 1;
-      if (next === null) return;
-      event.preventDefault();
-      buttons[next].focus();
-      activate(buttons[next], true);
-    });
+function revealChildren(container) {
+  container.querySelectorAll('.pending').forEach((el) => {
+    el.classList.remove('pending');
+    el.classList.add('visible');
   });
+}
 
-  activate(buttons[0], false);
+// Tabs (supports .tab-btn pills as well as .topo-node diagram cards with [role="tab"][data-tab])
+function initTabs() {
+  const roots = [...document.querySelectorAll('[data-tabs]')];
+  roots.forEach((root) => {
+    const buttons = [...root.querySelectorAll('[role="tab"][data-tab]')];
+    const panels = [...root.querySelectorAll(':scope > .tab-panel, .tab-panel')].filter(
+      (p) => p.closest('[data-tabs]') === root
+    );
+    if (!buttons.length || !panels.length) return;
+
+    const diagramNodes = [...document.querySelectorAll('[data-tab-target]')];
+
+    const activate = (button, scrollTab = false) => {
+      const target = button.dataset.tab;
+      buttons.forEach((b) => {
+        const on = b === button;
+        b.classList.toggle('active', on);
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      panels.forEach((panel) => {
+        const on = panel.dataset.tab === target;
+        panel.classList.toggle('active', on);
+        if (on) revealChildren(panel);
+      });
+      diagramNodes.forEach((node) => {
+        const on = node.dataset.tabTarget === target;
+        node.classList.toggle('is-active', on);
+        node.setAttribute('aria-pressed', String(on));
+      });
+      if (scrollTab && button.scrollIntoView) {
+        button.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      }
+    };
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => activate(button, true));
+      button.addEventListener('keydown', (event) => {
+        let next = null;
+        if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = buttons.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        buttons[next].focus();
+        activate(buttons[next], true);
+      });
+    });
+
+    diagramNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const targetBtn = buttons.find((b) => b.dataset.tab === node.dataset.tabTarget);
+        if (!targetBtn) return;
+        activate(targetBtn, true);
+        const tabSection = root.closest('section') || root;
+        tabSection.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+
+    activate(buttons[0], false);
+  });
+}
+
+// Interactive stage pipeline switcher ([data-pipeline])
+function initPipelines() {
+  document.querySelectorAll('[data-pipeline]').forEach((root) => {
+    const buttons = [...root.querySelectorAll('[data-pipe-btn]')];
+    const panels = [...root.querySelectorAll('[data-pipe-panel]')];
+    if (!buttons.length || !panels.length) return;
+
+    const activate = (button, scrollTab = false) => {
+      const target = button.dataset.pipeBtn;
+      buttons.forEach((b) => {
+        const on = b === button;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      panels.forEach((panel) => {
+        const on = panel.dataset.pipePanel === target;
+        panel.classList.toggle('active', on);
+        panel.hidden = !on;
+        if (on) revealChildren(panel);
+      });
+      if (scrollTab && button.scrollIntoView) {
+        button.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      }
+    };
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => activate(button, true));
+      button.addEventListener('keydown', (event) => {
+        let next = null;
+        if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = buttons.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        buttons[next].focus();
+        activate(buttons[next], true);
+      });
+    });
+
+    activate(buttons[0], false);
+  });
+}
+
+// Live client-side filtering ([data-filter-group])
+function initFilters() {
+  document.querySelectorAll('[data-filter-group]').forEach((group) => {
+    const buttons = [...group.querySelectorAll('[data-filter]')];
+    const targetSelector = group.dataset.filterTarget;
+    const scope = targetSelector ? document.querySelector(targetSelector) : group;
+    if (!scope || !buttons.length) return;
+
+    const items = [...scope.querySelectorAll('[data-tags]')];
+    const countEl = group.querySelector('[data-filter-count]');
+    if (!items.length) return;
+
+    const applyFilter = (value, scrollBtn = false) => {
+      let visible = 0;
+      items.forEach((item) => {
+        const tags = (item.dataset.tags || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const match = value === 'all' || tags.includes(value);
+        item.hidden = !match;
+        if (match) {
+          visible += 1;
+          item.classList.remove('pending');
+          item.classList.add('visible');
+        }
+      });
+
+      buttons.forEach((b) => {
+        const on = b.dataset.filter === value;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+        if (on && scrollBtn && b.scrollIntoView) {
+          b.scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visible} / ${items.length}`;
+      }
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter, true));
+    });
+
+    applyFilter('all', false);
+  });
 }
 
 function initNav() {
@@ -224,21 +331,17 @@ function initNav() {
     menuButton.addEventListener('click', () => {
       const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
       setMenu(willOpen);
-      // Alla chiusura via bottone il focus torna sul bottone. Niente focus forzato
-      // in apertura: su touch può dare la sensazione che il menu non risponda.
       if (!willOpen) menuButton.focus();
     });
 
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 
-    // Esc chiude il menu e restituisce il focus al bottone.
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
       setMenu(false);
       menuButton.focus();
     });
 
-    // Click fuori dall'header: il menu si chiude.
     document.addEventListener('click', (event) => {
       if (!menu.classList.contains('open')) return;
       if (!event.target.closest('#site-header')) setMenu(false);
@@ -261,8 +364,6 @@ function initNav() {
   }
 }
 
-// The real value lives in the HTML (data-count): the animation only replays
-// it, it never invents it (§12.4).
 function initCounters() {
   const targets = document.querySelectorAll('[data-stat]');
 
@@ -302,8 +403,6 @@ function initCounters() {
   targets.forEach((element) => observer.observe(element));
 }
 
-// Observe individual elements and stagger-grid children so tall mobile grids
-// (like the 13 hobby cards) never stay hidden while scrolling.
 function initReveals() {
   const singles = [...document.querySelectorAll('.reveal')];
   const staggerChildren = [...document.querySelectorAll('.reveal-stagger > *')];
@@ -327,7 +426,6 @@ function initReveals() {
   const register = (element, delayMs = 0) => {
     if (delayMs > 0) element.style.transitionDelay = `${delayMs}ms`;
     const rect = element.getBoundingClientRect();
-    // Elements inside display:none tab panels have width=0 & height=0: keep them visible.
     if ((rect.width === 0 && rect.height === 0) || rect.top <= innerHeight * 0.96) {
       element.classList.add('visible');
     } else {
@@ -345,8 +443,6 @@ function initReveals() {
   });
 }
 
-// Image lightbox: every screenshot/illustration opens enlarged with caption,
-// keyboard navigation, mobile swipe gestures and synced IT/EN language.
 function initLightbox() {
   const images = [...document.querySelectorAll('main img')].filter(
     (image) => !image.closest('a') && image.dataset.zoom !== 'off'
@@ -505,7 +601,6 @@ function initLightbox() {
       else if (event.target.classList.contains('lightbox-image')) toggleActual();
     });
 
-    // Touch swipe gestures on mobile
     let touchStartX = 0;
     let touchStartY = 0;
     overlay.addEventListener('touchstart', (event) => {
@@ -574,7 +669,6 @@ function initLightbox() {
   syncLabels();
 }
 
-// Scroll progress bar, floating back-to-top button and interactive card spotlight
 function initScrollFX() {
   const header = document.getElementById('site-header');
   let progressBar = null;
@@ -622,9 +716,8 @@ function initScrollFX() {
   }, { passive: true });
   updateScroll();
 
-  // Subtle interactive radial spotlight on cards (fine-pointer devices only)
   if (!REDUCED_MOTION() && matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.card, .stat, .link-card').forEach((el) => {
+    document.querySelectorAll('.card, .stat, .link-card, .eco-spoke, .dossier-card, .fork-card, .roadmap-card').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const rect = el.getBoundingClientRect();
         el.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
@@ -636,6 +729,8 @@ function initScrollFX() {
 
 function init() {
   initTabs();
+  initPipelines();
+  initFilters();
   initNav();
   initCounters();
   initReveals();

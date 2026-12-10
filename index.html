@@ -39,7 +39,7 @@
 }
 </script>
 </head>
-<body>
+<body data-section="hub">
 <a class="skip-link" href="#main-content" data-i18n="nav.skip">Vai al contenuto</a>
 <header class="top" id="site-header">
   <nav class="nav wrap" aria-label="Navigazione principale" data-i18n-attr="aria-label:nav.label">
@@ -77,6 +77,7 @@
   <!-- ===== HERO ===== -->
   <section class="hero wrap reveal">
     <div>
+      <span class="hero-kicker"><span class="it">Hub personale · marcoand75</span><span class="en">Personal hub · marcoand75</span></span>
       <h1>Marco<span class="accent"> Andreacchio</span></h1>
       <p class="lead">
         <span class="it">Sviluppatore e maker. Costruisco firmware per microcontrollori, server AI che girano sul tuo hardware e interfacce web curate nei dettagli — tutto documentato in italiano e inglese, con repository pubblici.</span>
@@ -84,6 +85,7 @@
       </p>
       <div class="cta">
         <a class="btn primary" href="progetti.html"><span data-i18n="home.hero.cta.progetti">Vedi i progetti</span></a>
+        <a class="btn ghost" href="#ecosistema"><span class="it">Esplora l'ecosistema</span><span class="en">Explore ecosystem</span></a>
         <a class="btn ghost" href="mailto:marcoand75@gmail.com"><span data-i18n="home.hero.cta.contatti">Contattami</span></a>
       </div>
       <div class="badges">
@@ -97,9 +99,6 @@
       <div class="hero-face-frame">
         <img src="assets/img/avatar-wave.jpg" alt="Avatar 3D di Marco che saluta con una palla da basket">
       </div>
-    </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
     </div>
   </section>
 
@@ -117,8 +116,99 @@
       <div class="stat"><b data-stat="years" data-count="13">13</b><span><span class="it">anni su GitHub</span><span class="en">years on GitHub</span></span></div>
       <div class="stat"><b data-stat="langs" data-count="9">9</b><span><span class="it">linguaggi usati</span><span class="en">languages used</span></span></div>
     </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
+  </section>
+
+  <!-- ===== ECOSISTEMA HUB / SPOKE ===== -->
+  <section id="ecosistema" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Mappa dell'ecosistema</span><span class="en">Ecosystem map</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Questo sito è l'hub centrale: ogni progetto pubblicato su GitHub Pages vive nella propria repository con collegamento diretto di ritorno a questo profilo.</span><span class="en">This site is the central hub: each project published on GitHub Pages lives in its own repository with a direct backlink to this profile.</span></p>
+    </div>
+    <div class="eco-hub-wrap reveal">
+      <div class="eco-center">
+        <div class="eco-center-id">
+          <span class="eco-node-dot" aria-hidden="true"></span>
+          <div>
+            <strong>marcoand75.github.io</strong>
+            <small><span class="it">Hub principale · Identità, aree tematiche &amp; indice progetti</span><span class="en">Main Hub · Identity, topic areas &amp; project index</span></small>
+          </div>
+        </div>
+        <div class="chips" style="margin:0">
+          <span class="chip is-accent">SITE_STANDARD v2.0</span>
+          <span class="chip">IT / EN</span>
+        </div>
+      </div>
+
+      <div class="eco-spokes reveal-stagger">
+        <a class="eco-spoke" href="https://marcoand75.github.io/Sparky-ESP32/" target="_blank" rel="noopener noreferrer">
+          <div class="eco-spoke-head"><b>Sparky-ESP32</b><span class="chip is-accent">Hardware</span></div>
+          <p><span class="it">Robot ESP32-S3 con display AMOLED, voce, emulatore desktop e web UI integrata.</span><span class="en">ESP32-S3 robot with AMOLED display, voice, desktop emulator and built-in web UI.</span></p>
+          <div class="eco-spoke-foot"><span>marcoand75.github.io/Sparky-ESP32</span><span>↗</span></div>
+        </a>
+        <a class="eco-spoke" href="https://marcoand75.github.io/AiLocalVoiceServer/" target="_blank" rel="noopener noreferrer">
+          <div class="eco-spoke-head"><b>AiLocalVoiceServer</b><span class="chip is-teal">.NET AI</span></div>
+          <p><span class="it">Server vocale self-hosted C#/.NET con STT/TTS offline, API /v1 e app Android.</span><span class="en">Self-hosted C#/.NET voice AI server with offline STT/TTS, /v1 API and Android app.</span></p>
+          <div class="eco-spoke-foot"><span>marcoand75.github.io/AiLocalVoiceServer</span><span>↗</span></div>
+        </a>
+        <a class="eco-spoke" href="https://marcoand75.github.io/jeveration-studio/" target="_blank" rel="noopener noreferrer">
+          <div class="eco-spoke-head"><b>Jeveration Studio</b><span class="chip is-cyan">Vision AI</span></div>
+          <p><span class="it">Generazione immagini locale su GPU consumer con engine GGUF CUDA e REST API.</span><span class="en">Local image generation on consumer GPUs with GGUF CUDA engine and REST API.</span></p>
+          <div class="eco-spoke-foot"><span>marcoand75.github.io/jeveration-studio</span><span>↗</span></div>
+        </a>
+        <a class="eco-spoke" href="https://marcoand75.github.io/QuickLaunch/" target="_blank" rel="noopener noreferrer">
+          <div class="eco-spoke-head"><b>QuickLaunch</b><span class="chip">Windows</span></div>
+          <p><span class="it">Launcher desktop .NET 10 sopra la taskbar con icone, filtri e tema JSON.</span><span class="en">.NET 10 desktop launcher above the taskbar with icons, filters and JSON theming.</span></p>
+          <div class="eco-spoke-foot"><span>marcoand75.github.io/QuickLaunch</span><span>↗</span></div>
+        </a>
+        <a class="eco-spoke" href="https://marcoand75.github.io/marcoand75-llmwiki/" target="_blank" rel="noopener noreferrer">
+          <div class="eco-spoke-head"><b>LLM Wiki &amp; LSC</b><span class="chip is-violet">Protocollo</span></div>
+          <p><span class="it">Compressione semantica simbolica HDLF per memoria agenti e risparmio token.</span><span class="en">HDLF symbolic semantic compression for agent memory and token savings.</span></p>
+          <div class="eco-spoke-foot"><span>marcoand75.github.io/marcoand75-llmwiki</span><span>↗</span></div>
+        </a>
+        <a class="eco-spoke" href="progetti.html">
+          <div class="eco-spoke-head"><b><span class="it">Catalogo completo</span><span class="en">Full catalog</span></b><span class="chip">7 Repo</span></div>
+          <p><span class="it">Tutti i 7 repository pubblici, inclusi Lego Mosaic Creator e AI Chatbot Offline.</span><span class="en">All 7 public repositories, including Lego Mosaic Creator and AI Chatbot Offline.</span></p>
+          <div class="eco-spoke-foot"><span>progetti.html</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PERCORSO EVOLUTIVO (ROADMAP) ===== -->
+  <section id="percorso" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Percorso evolutivo</span><span class="en">Evolution roadmap</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Dalla meccanica e dai microcontrollori Arduino fino all'AI locale e alle interfacce web moderne.</span><span class="en">From mechanics and Arduino microcontrollers up to local AI and modern web interfaces.</span></p>
+    </div>
+    <div class="roadmap reveal-stagger">
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">FASE 01</span><span class="chip">Hardware</span></div>
+        <h3><span class="it">Arduino &amp; Stampa 3D</span><span class="en">Arduino &amp; 3D Printing</span></h3>
+        <p><span class="it">Progettazione CAD, firmware custom su Arduino e sviluppo stampanti dalle prime 3D1 fino a ZEUS, Core 300 e XXL.</span><span class="en">CAD design, custom Arduino firmware and printer development from early 3D1 prototypes to ZEUS, Core 300 and XXL.</span></p>
+        <div class="chips"><a class="chip is-accent" href="stampa-3d.html">stampa-3d.html →</a></div>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">FASE 02</span><span class="chip">Systems</span></div>
+        <h3><span class="it">Reti, AD &amp; Gestionali</span><span class="en">Networks, AD &amp; Data</span></h3>
+        <p><span class="it">Infrastrutture aziendali con firewall Linux, OpenWRT, Active Directory, database MSSQL/Postgres, API REST e BI.</span><span class="en">Business infrastructure with Linux firewalls, OpenWRT, Active Directory, MSSQL/Postgres databases, REST APIs and BI.</span></p>
+        <div class="chips"><a class="chip is-cyan" href="infrastruttura.html">infrastruttura.html →</a></div>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">FASE 03</span><span class="chip">Local AI</span></div>
+        <h3><span class="it">Visione, LLM &amp; Voce</span><span class="en">Vision, LLMs &amp; Voice</span></h3>
+        <p><span class="it">Addestramento YOLOX, pipeline ByteTrack, workflow ComfyUI e inferenza locale su GPU consumer senza dipendenze cloud.</span><span class="en">YOLOX training, ByteTrack pipelines, ComfyUI workflows and local inference on consumer GPUs with zero cloud lock-in.</span></p>
+        <div class="chips"><a class="chip is-teal" href="ia-locale.html">ia-locale.html →</a></div>
+      </article>
+      <article class="roadmap-card">
+        <div class="roadmap-phase"><span class="roadmap-year">2025 – 2026</span><span class="chip is-teal">Active</span></div>
+        <h3><span class="it">Ecosistema Open</span><span class="en">Open Ecosystem</span></h3>
+        <p><span class="it">Sparky-ESP32, AiLocalVoiceServer, Jeveration Studio, QuickLaunch e protocollo HDLF con documentazione bilingue.</span><span class="en">Sparky-ESP32, AiLocalVoiceServer, Jeveration Studio, QuickLaunch and HDLF protocol with bilingual documentation.</span></p>
+        <div class="chips"><a class="chip is-accent" href="progetti.html">progetti.html →</a></div>
+      </article>
     </div>
   </section>
 
@@ -154,9 +244,6 @@
         </div>
       </div>
     </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
-    </div>
   </section>
 
   <!-- ===== COMPETENZE ===== -->
@@ -165,7 +252,7 @@
       <div>
         <h2><span class="it">Competenze tecniche</span><span class="en">Technical skills</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Gli strumenti che uso davvero, progetto per progetto — sia nei repository pubblici sia nei lavori riservati descritti più sotto.</span><span class="en">The tools I actually use, project by project — both in the public repositories and in the private work described below.</span></p>
+      <p class="section-lead"><span class="it">Gli strumenti che uso davvero, progetto per progetto — sia nei repository pubblici sia nei lavori riservati.</span><span class="en">The tools I actually use, project by project — both in the public repositories and in private work.</span></p>
     </div>
     <div class="grid g3 reveal-stagger">
       <article class="card">
@@ -211,185 +298,178 @@
         </div>
       </article>
     </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
-    </div>
   </section>
 
-  <!-- ===== PROGETTI RISERVATI ===== -->
+  <!-- ===== PROGETTI RISERVATI (PREVIEW) ===== -->
   <section id="riservati" class="wrap">
     <div class="section-head reveal">
       <div>
         <h2><span class="it">Progetti riservati</span><span class="en">Private projects</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Una selezione di lavori non pubblici, descritti in forma anonima: definiscono le competenze qui sopra, ma nomi e codice non sono referenziati.</span><span class="en">A selection of non-public works, described anonymously: they define the skills above, but names and code are not referenced.</span></p>
+      <p class="section-lead"><span class="it">Lavori non pubblici descritti in forma anonima: le architetture alimentano le competenze di questo sito, senza esporre nomi o sorgenti.</span><span class="en">Non-public works described anonymously: these architectures inform the skills on this site without exposing names or source code.</span></p>
     </div>
     <div class="grid g3 reveal-stagger">
-      <article class="card">
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-01 // AI-LOCAL</span><span class="dossier-stamp">NDA</span></div>
         <h3><span class="it">Piattaforme AI locali</span><span class="en">Local AI platforms</span></h3>
-        <p><span class="it">Applicazioni web servite in locale per la gestione di prompt, modelli e cache di inferenza: frontend TypeScript, backend Node, esecuzione interamente offline su macchina dell'utente.</span><span class="en">Locally served web applications for managing prompts, models and inference caching: TypeScript frontend, Node backend, running fully offline on the user's machine.</span></p>
-        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">llama.cpp</span><span class="chip">offline</span></div>
+        <p><span class="it">Web app locali per la gestione di prompt, modelli e cache di inferenza offline su macchina dell'utente.</span><span class="en">Local web apps for managing prompts, models and offline inference caching on the user's machine.</span></p>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">llama.cpp</span></div>
       </article>
-      <article class="card">
-        <h3><span class="it">Visione artificiale e rilevamento</span><span class="en">Computer vision and detection</span></h3>
-        <p><span class="it">Pipeline di rilevamento oggetti e classificazione: acquisizione frame in tempo reale, modelli addestrati su dataset personalizzati, nodi di inferenza offline e visualizzazioni dei risultati.</span><span class="en">Object detection and classification pipelines: real-time frame capture, models trained on custom datasets, offline inference nodes and result visualization.</span></p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span class="chip">ONNX</span></div>
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-02 // CV-EDGE</span><span class="dossier-stamp">NDA</span></div>
+        <h3><span class="it">Visione artificiale</span><span class="en">Computer vision</span></h3>
+        <p><span class="it">Pipeline di rilevamento oggetti in tempo reale con training su dataset dedicati e nodi di inferenza on-device.</span><span class="en">Real-time object detection pipelines with custom dataset training and on-device inference nodes.</span></p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">ONNX</span></div>
       </article>
-      <article class="card">
-        <h3><span class="it">Applicazioni 3D e mappe</span><span class="en">3D applications and maps</span></h3>
-        <p><span class="it">Ricostruzione di scene 3D da fotogrammetria mobile, visualizzatori interattivi, mappe e globi 3D navigabili in tempo reale su desktop e browser.</span><span class="en">3D scene reconstruction from mobile photogrammetry, interactive viewers, real-time navigable 3D maps and globes on desktop and browser.</span></p>
-        <div class="chips"><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip"><span class="it">Fotogrammetria</span><span class="en">Photogrammetry</span></span><span class="chip">GIS</span></div>
-      </article>
-      <article class="card">
-        <h3><span class="it">Game development</span><span class="en">Game development</span></h3>
-        <p><span class="it">Progetto di gioco sportivo 2D/3D con motore Godot: fisica, intelligenza artificiale avversaria, editor di scenari e pipeline di build multipiattaforma.</span><span class="en">2D/3D sports game project on the Godot engine: physics, opponent AI, scenario editor and multi-platform build pipeline.</span></p>
-        <div class="chips"><span class="chip">Godot</span><span class="chip">GDScript</span><span class="chip">Game AI</span><span class="chip">Shaders</span></div>
-      </article>
-      <article class="card">
-        <h3><span class="it">Gestione dati e web app</span><span class="en">Data management and web apps</span></h3>
-        <p><span class="it">Piattaforme di gestione per uso personale e piccola impresa — inventari, cataloghi, anagrafiche — con backend dedicato, frontend web e persistenza locale.</span><span class="en">Management platforms for personal and small-business use — inventories, catalogs, records — with a dedicated backend, web frontend and local persistence.</span></p>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">REST</span><span class="chip"><span class="it">Database locale</span><span class="en">Local database</span></span></div>
-      </article>
-      <article class="card">
-        <h3><span class="it">Tool desktop e automazione</span><span class="en">Desktop tools and automation</span></h3>
-        <p><span class="it">Utility Windows per cattura schermo e streaming, bot di automazione e strumenti di monitoraggio: ciò che risolve un problema ripetitivo in pochi megabyte.</span><span class="en">Windows utilities for screen capture and streaming, automation bots and monitoring tools: whatever solves a repetitive problem in a few megabytes.</span></p>
-        <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">Streaming</span><span class="chip">Bot</span></div>
+      <article class="dossier-card">
+        <div class="dossier-head"><span class="dossier-code">PRJ-03 // 3D-GIS</span><span class="dossier-stamp">NDA</span></div>
+        <h3><span class="it">Applicazioni 3D e mappe</span><span class="en">3D apps &amp; maps</span></h3>
+        <p><span class="it">Ricostruzione fotogrammetrica mobile, visualizzatori 3D e globi navigabili in tempo reale su desktop e web.</span><span class="en">Mobile photogrammetry reconstruction, 3D viewers and real-time navigable globes on desktop and web.</span></p>
+        <div class="chips"><span class="chip">Three.js</span><span class="chip">GIS</span><span class="chip">WebGL</span></div>
       </article>
     </div>
     <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
+      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Apri tutti i 6 dossier riservati →</span><span class="en">Open all 6 private dossiers →</span></a>
     </div>
   </section>
 
-  <!-- ===== HOBBY ===== -->
-  <section id="hobby" class="wrap">
+  <!-- ===== HOBBY (FILTRABILE) ===== -->
+  <section id="hobby" class="wrap" data-filter-group data-filter-target="#hobbyGrid">
     <div class="section-head reveal">
       <div>
-        <h2><span class="it">Hobby</span><span class="en">Hobbies</span></h2>
+        <h2><span class="it">Passioni e cultura</span><span class="en">Hobbies &amp; culture</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Passioni e culture: drone, cinema, metaverso, fantasia e luce, tra immagini e progetti personali.</span><span class="en">Passions and cultures: drones, cinema, metaverse, fantasy and light, between imagery and personal projects.</span></p>
+      <p class="section-lead"><span class="it">Droni, cinema, realtà virtuale, AI e fantascienza: filtra per tema o sfoglia tutti gli sticker.</span><span class="en">Drones, cinema, virtual reality, AI and science fiction: filter by topic or browse all stickers.</span></p>
     </div>
-    <div class="grid g3 reveal-stagger">
-      <article class="card">
+
+    <div class="filter-wrap reveal">
+      <div class="filter-bar" role="group" aria-label="Filtra passioni">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true"><span class="it">Tutti</span><span class="en">All</span></button>
+        <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false"><span class="it">Tech, Droni &amp; VR</span><span class="en">Tech, Drones &amp; VR</span></button>
+        <button class="filter-btn" type="button" data-filter="cinema" aria-pressed="false"><span class="it">Cinema &amp; Sci-Fi</span><span class="en">Cinema &amp; Sci-Fi</span></button>
+        <button class="filter-btn" type="button" data-filter="books" aria-pressed="false"><span class="it">Libri &amp; Filosofia</span><span class="en">Books &amp; Philosophy</span></button>
+      </div>
+      <span class="filter-meta"><span data-i18n="filter.showing">Visibili:</span> <b data-filter-count aria-live="polite">13 / 13</b></span>
+    </div>
+
+    <div id="hobbyGrid" class="grid g3 reveal-stagger">
+      <article class="card" data-tags="tech">
         <h3>DJI drone</h3>
         <p><span class="it">Volo e ripresa con drone DJI: stabilizzazione, volo autonomo, ripresa video.</span><span class="en">Flight and capture with DJI drone: stabilization, autonomous flight, video capture.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-drone.jpg" alt="Drone DJI in volo">
-          <figcaption><span class="it">Il mondo dall'alto: paesaggi e prospettive che a piedi non vedi.</span><span class="en">The world from above: landscapes and views you miss on foot.</span></figcaption>
+          <figcaption><span class="it">Prospettive aeree e riprese stabilizzate dove a piedi non si arriva.</span><span class="en">Aerial perspectives and stabilized footage from vantage points unreachable on foot.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">DJI</span><span class="chip">Drone</span><span class="chip">Video</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Film</h3>
         <p><span class="it">Cinema e regia: sceneggiature, produzione, montaggio e linguaggio visivo.</span><span class="en">Cinema and directing: screenwriting, production, editing and visual storytelling.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-cinema.jpg" alt="Set cinematografico con clapperboard">
-          <figcaption><span class="it">Dietro la cinepresa: storie che diventano immagini.</span><span class="en">Behind the camera: stories becoming images.</span></figcaption>
+          <figcaption><span class="it">Dalla pagina scritta al fotogramma: inquadratura, ritmo e montaggio.</span><span class="en">From written script to frame: composition, pacing and editing.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Cinema</span><span class="chip"><span class="it">Produzione</span><span class="en">Production</span></span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="tech">
         <h3>Meta Quest</h3>
         <p><span class="it">Visore VR standalone: sviluppo, applicazioni immersive e test senza PC.</span><span class="en">Standalone VR headset: development, immersive apps and PC-free testing.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-vr.jpg" alt="Visore Meta Quest per la realtà virtuale">
-          <figcaption><span class="it">Il visore come porta d'ingresso: mondi immersivi senza PC.</span><span class="en">The headset as a doorway: immersive worlds with no PC.</span></figcaption>
+          <figcaption><span class="it">Spazi immersivi autonomi senza cavi né PC collegato.</span><span class="en">Standalone immersive spaces with no cables or tethered PC.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Meta</span><span class="chip">Quest</span><span class="chip">VR</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="tech">
         <h3>Realtà virtuale</h3>
-        <p><span class="it">Realtà virtuale e aumentata: esperienze immersive.</span><span class="en">Virtual and augmented reality: immersive experiences.</span></p>
+        <p><span class="it">Realtà virtuale e aumentata: esperienze immersive e interazione spaziale.</span><span class="en">Virtual and augmented reality: immersive experiences and spatial interaction.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-vr-holograms.jpg" alt="Ologrammi interattivi in realtà virtuale">
-          <figcaption><span class="it">Ologrammi e spazi virtuali: la realtà che si estende oltre lo schermo.</span><span class="en">Holograms and virtual spaces: reality extending beyond the screen.</span></figcaption>
+          <figcaption><span class="it">Interfacce olografiche e ambienti virtuali che estendono lo schermo fisico.</span><span class="en">Holographic interfaces and virtual environments extending beyond physical screens.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">VR</span><span class="chip">AR</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="tech">
         <h3>Intelligenza artificiale</h3>
         <p><span class="it">IA applicata agli hobby: generazione immagini, visione artificiale e sperimentazione.</span><span class="en">AI applied to hobbies: image generation, computer vision and experimentation.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-ai-toys.jpg" alt="Giocattoli intelligenti con intelligenza artificiale">
-          <figcaption><span class="it">L'IA che gioca: modelli che vedono, creano e sorprendono.</span><span class="en">AI at play: models that see, create and surprise.</span></figcaption>
+          <figcaption><span class="it">Sperimentazione creativa tra robotica, giochi e generazione di contenuti.</span><span class="en">Creative experimentation across robotics, games and generative tools.</span></figcaption>
         </div>
-        <div class="chips"><span class="chip">IA</span><span class="chip">Generazione</span></div>
+        <div class="chips"><span class="chip">IA</span><span class="chip"><span class="it">Generazione</span><span class="en">Generation</span></span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="books">
         <h3>Lettura</h3>
-        <p><span class="it">Lettura e cultura: narrativa, fantascienza, saggistica.</span><span class="en">Reading and culture: narrative, science fiction, essays.</span></p>
+        <p><span class="it">Lettura e cultura: narrativa, fantascienza, saggistica tecnica.</span><span class="en">Reading and culture: fiction, science fiction, technical essays.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-libri.jpg" alt="Pila di libri per la lettura">
-          <figcaption><span class="it">Libri come porte: ogni lettura apre un mondo diverso.</span><span class="en">Books as doors: every read opens a different world.</span></figcaption>
+          <figcaption><span class="it">Ogni volume è un laboratorio di idee tra narrativa, storia e tecnologia.</span><span class="en">Every book is a workshop of ideas across fiction, history and technology.</span></figcaption>
         </div>
         <div class="chips"><span class="chip"><span class="it">Lettura</span><span class="en">Reading</span></span><span class="chip"><span class="it">Cultura</span><span class="en">Culture</span></span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="books">
         <h3>Asimov</h3>
         <p><span class="it">Filosofia e fantascienza: i cicli di Asimov sul futuro dell'intelligenza artificiale.</span><span class="en">Philosophy and sci-fi: Asimov's stories on the future of artificial intelligence.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-asimov-king.jpg" alt="Lettura: fantascienza di Asimov e narrativa di Stephen King">
-          <figcaption><span class="it">Lettura e libri: la fantascienza di Asimov e i thriller di Stephen King.</span><span class="en">Reading and books: Asimov's science fiction and Stephen King's thrillers.</span></figcaption>
+          <figcaption><span class="it">Dalle Tre Leggi della Robotica ai thriller psicologici: visioni opposte della mente.</span><span class="en">From the Three Laws of Robotics to psychological thrillers: contrasting visions of the mind.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Asimov</span><span class="chip"><span class="it">Fantascienza</span><span class="en">Sci-fi</span></span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Blade Runner</h3>
-        <p><span class="it">Cinema: Blade Runner e cyberpunk.</span><span class="en">Cinema: Blade Runner and cyberpunk.</span></p>
+        <p><span class="it">Cinema: Blade Runner e l'estetica cyberpunk sul confine tra uomo e macchina.</span><span class="en">Cinema: Blade Runner and cyberpunk aesthetics on the border between human and machine.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-cyberpunk.jpg" alt="Scena cyberpunk in stile Blade Runner">
-          <figcaption><span class="it">Cyberpunk: neon, pioggia e domande su cosa ci rende umani.</span><span class="en">Cyberpunk: neon, rain and questions about what makes us human.</span></figcaption>
+          <figcaption><span class="it">Pioggia, neon e domande aperte sul confine tra memoria umana e sintetica.</span><span class="en">Rain, neon and open questions on the line between human and synthetic memory.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Cinema</span><span class="chip">Cyberpunk</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Battlestar Galactica</h3>
         <p><span class="it">Cinema: Battlestar Galactica e la guerra dei Cylon.</span><span class="en">Cinema: Battlestar Galactica and the Cylon war.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-space.jpg" alt="Astronavi in una battaglia spaziale">
-          <figcaption><span class="it">Battlestar Galactica: la fuga tra le stelle e cosa resta dell'umano.</span><span class="en">Battlestar Galactica: the escape among the stars and what remains of humanity.</span></figcaption>
+          <figcaption><span class="it">Sopravvivenza tra le stelle e dilemmi etici in una flotta braccata.</span><span class="en">Deep-space survival and ethical dilemmas aboard a hunted fleet.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Cinema</span><span class="chip">Space</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Star Wars</h3>
-        <p><span class="it">Pop culture: Star Wars e l'universo.</span><span class="en">Pop culture: Star Wars and the universe.</span></p>
+        <p><span class="it">Pop culture: Star Wars, mitologia moderna e galassia lontana.</span><span class="en">Pop culture: Star Wars, modern mythology and a galaxy far away.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-jedi.jpg" alt="Cavaliere Jedi con spada laser">
-          <figcaption><span class="it">Star Wars: la Forza e una saga che attraversa generazioni.</span><span class="en">Star Wars: the Force and a saga that spans generations.</span></figcaption>
+          <figcaption><span class="it">Mitologia moderna, spade laser e una saga che attraversa generazioni.</span><span class="en">Modern mythology, lightsabers and a saga spanning generations.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Star Wars</span><span class="chip">Pop</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Star Trek</h3>
-        <p><span class="it">Pop culture: Star Trek e l'esplorazione.</span><span class="en">Pop culture: Star Trek and exploration.</span></p>
+        <p><span class="it">Pop culture: Star Trek, esplorazione scientifica e futuro ottimista.</span><span class="en">Pop culture: Star Trek, scientific exploration and an optimistic future.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-startrek.jpg" alt="Star Trek: esplorazione della galassia">
-          <figcaption><span class="it">Star Trek: esplorare la frontiera finale con curiosità e futuro ottimista.</span><span class="en">Star Trek: exploring the final frontier with curiosity and an optimistic future.</span></figcaption>
+          <figcaption><span class="it">Curiosità scientifica, esplorazione spaziale e fiducia nel progresso.</span><span class="en">Scientific curiosity, space exploration and an optimistic vision of progress.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Star Trek</span><span class="chip">Pop</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Spielberg</h3>
-        <p><span class="it">Cinema: Spielberg e i blockbuster.</span><span class="en">Cinema: Spielberg and the blockbusters.</span></p>
+        <p><span class="it">Cinema: la regia di Spielberg tra avventura, meraviglia e blockbuster.</span><span class="en">Cinema: Spielberg's directing between adventure, wonder and blockbusters.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-spielberg.jpg" alt="Il cinema di Spielberg">
-          <figcaption><span class="it">Il cinema di Spielberg: avventura, meraviglia e spettacolo.</span><span class="en">Spielberg's cinema: adventure, wonder and spectacle.</span></figcaption>
+          <figcaption><span class="it">Avventura, stupore e grande intrattenimento che ha segnato l'immaginario.</span><span class="en">Adventure, wonder and blockbuster storytelling that shaped an era.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Cinema</span><span class="chip">Blockbuster</span></div>
       </article>
-      <article class="card">
+      <article class="card" data-tags="cinema">
         <h3>Ritorno al futuro</h3>
-        <p><span class="it">Cinema: Ritorno al futuro e viaggio nel tempo.</span><span class="en">Cinema: Back to the Future and time travel.</span></p>
+        <p><span class="it">Cinema: Ritorno al futuro, ingegno e viaggi nel tempo.</span><span class="en">Cinema: Back to the Future, ingenuity and time travel.</span></p>
         <div class="shot" style="margin-top:14px">
           <img src="assets/img/sticker-ritorno-al-futuro.jpg" alt="Macchina del tempo di Ritorno al futuro">
-          <figcaption><span class="it">Ritorno al futuro: il tempo come strada da percorrere in entrambe le direzioni.</span><span class="en">Back to the Future: time as a road to travel both ways.</span></figcaption>
+          <figcaption><span class="it">Ingegno artigianale, paradossi temporali e una DeLorean indimenticabile.</span><span class="en">Inventive spirit, time paradoxes and an unforgettable DeLorean.</span></figcaption>
         </div>
         <div class="chips"><span class="chip">Cinema</span><span class="chip">Time travel</span></div>
       </article>
-    </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
     </div>
   </section>
 
@@ -399,7 +479,7 @@
       <div>
         <h2><span class="it">Progetti in evidenza</span><span class="en">Featured projects</span></h2>
       </div>
-      <p class="section-lead"><span class="it">I tre progetti più attivi, ognuno con il suo repository e il suo sito.</span><span class="en">The three most active projects, each with its repository and its website.</span></p>
+      <p class="section-lead"><span class="it">I tre progetti più attivi, ognuno con il suo repository e il suo sito dedicato.</span><span class="en">The three most active projects, each with its repository and dedicated website.</span></p>
     </div>
     <div class="grid g3 reveal-stagger">
       <article class="card">
@@ -430,9 +510,6 @@
         </div>
       </article>
     </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
-    </div>
   </section>
 
   <!-- ===== CONTATTI ===== -->
@@ -452,9 +529,6 @@
         <span><b>github.com/marcoand75</b><br><span class="small">GitHub</span></span>
         <span class="pill">→</span>
       </a>
-    </div>
-    <div class="cta reveal" style="margin-top:22px">
-      <a class="btn ghost" href="progetti-riservati.html"><span class="it">Approfondisci i progetti riservati</span><span class="en">Explore private projects</span></a>
     </div>
   </section>
 
