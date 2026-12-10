@@ -1,57 +1,39 @@
-# marcoand75.github.io — sito generale
+# marcoand75.github.io — Hub personale
 
-Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: esperienze,
-competenze e link ai progetti pubblici su GitHub.
+Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: hub centrale dell'ecosistema `marcoand75`, con collegamenti diretti a tutti i repository pubblici e ai siti di progetto dedicati.
 
-**Sito generale (hub)**: rappresenta la persona e linka i siti di progetto.
-Ogni sito di progetto deve, a sua volta, linkare questo sito (nav + footer).
+## Architettura Hub & Spoke
 
-**Standard di riferimento**: [`SITE_STANDARD.md`](SITE_STANDARD.md) — base di verità per
-struttura, design system, doppia lingua, componenti, immagini, SEO e tracking. Da copiare
-o referenziare in ogni nuova repo di sito.
+- **Sito principale (Hub)**: [`https://marcoand75.github.io/`](https://marcoand75.github.io/) — presenta la persona, la roadmap evolutiva, le competenze e la mappa interattiva dell'ecosistema.
+- **Siti di progetto (Spoke)**: ogni repository con sito GitHub Pages (`Sparky-ESP32`, `AiLocalVoiceServer`, `jeveration-studio`, `QuickLaunch`, `marcoand75-llmwiki`) include un **backlink obbligatorio** verso questo hub nella barra di navigazione e nel footer.
 
-- **Home** (<https://marcoand75.github.io/>): chi sono, competenze tecniche per area, progetti riservati descritti in forma anonima, progetti in evidenza e contatti.
-- **Progetti** (<https://marcoand75.github.io/progetti.html>): tutte le repository pubbliche con descrizione, linguaggio, licenza e anno.
-- **AI Locale** (<https://marcoand75.github.io/ia-locale.html>): LLM, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking sui hardware locali.
-- **Stampa 3D** (<https://marcoand75.github.io/stampa-3d.html>): design, prototipi e stampanti (ZEUS, SDM 3D, Core 300, XXL) con controlli Arduino e CAD.
-- **Sistemi e reti** (<https://marcoand75.github.io/infrastruttura.html>): dominio Microsoft, reti, firewall, VPN, Active Directory, dati e database.
-- **Progetti riservati** (<https://marcoand75.github.io/progetti-riservati.html>): lavori privati descritti in forma anonima.
-- **Contributi** (<https://marcoand75.github.io/contributi.html>): i fork pubblici con link ai progetti originali.
+## Standard di riferimento
 
-## Struttura
+[`SITE_STANDARD.md`](SITE_STANDARD.md) (v2.0) definisce le regole ripetibili valide sia per questo hub sia per tutti i siti di progetto su GitHub Pages:
 
+- Token grafici Dark/Light e accenti contestuali (`data-section`);
+- 7 archetipi di layout *content-first* (Hub, Catalogo filtrabile, Pipeline AI, Evoluzione hardware, Topologia di rete, Dossier riservati, Upstream/Fork);
+- Componenti dinamici accessibili senza build (diagrammi SVG interattivi, filtri live, roadmap, barre comparative, tab, lightbox con swipe);
+- Regole bilingue IT/EN, pipeline immagini, SEO, tracking GTM/GA4 e checklist di verifica.
+
+## Mappa delle pagine
+
+- **Home** (`index.html`): identità, mappa interattiva dell'ecosistema, percorso evolutivo 2013–2026, competenze, anteprima lavori riservati, passioni filtrabili per tema, progetti in evidenza e contatti.
+- **Progetti** (`progetti.html`): catalogo filtrabile per ambito/stato, timeline dei rilasci 2025–2026, schede tecniche e galleria visiva.
+- **AI Locale** (`ia-locale.html`): commutatore interattivo delle 3 pipeline locali (Generazione, Visione YOLOX, Voce/LLM), flusso architetturale, workflow ComfyUI e tracking.
+- **Stampa 3D** (`stampa-3d.html`): roadmap evolutiva hardware (3D1 → 3D1 PRO → 3D2 PRO → Core 300 → ZEUS → XXL), confronto visivo dei volumi/architetture e schede macchine.
+- **Sistemi e reti** (`infrastruttura.html`): topologia SVG interattiva collegata ai 5 tab di dominio (Rete, Identità AD, Dati, Servizi, Supporto) e pipeline end-to-end.
+- **Progetti riservati** (`progetti-riservati.html`): schede dossier anonime (`PRJ-01`..`PRJ-06`) e ciclo operativo in 4 stadi.
+- **Contributi** (`contributi.html`): diagramma Upstream → Fork per `cpr-vcodex-steroids`, `freeink-sdk` e `steam-deck-tools`.
+- **404** (`404.html`): diagnostica rapida con scorciatoie verso tutte le aree del sito.
+
+## Avvio in locale
+
+I moduli ES richiedono un server HTTP (non `file://`):
+
+```powershell
+py -m http.server 8765 --directory .
 ```
-index.html          home
-progetti.html       progetti pubblici
-ia-locale.html      AI locale
-stampa-3d.html      Stampa 3D
-infrastruttura.html Sistemi e reti
-progetti-riservati.html  progetti riservati
-contributi.html     fork e contributi
-404.html            pagina non trovata
-robots.txt, sitemap.xml
-assets/
-  style.css         design system (token, componenti, tema chiaro/scuro)
-  site.js           nav mobile, lingua, tema, contatori, reveal, lightbox
-  i18n.js           dizionario IT/EN
-  theme-init.js     tema applicato prima del render (nessun lampo)
-  favicon.svg
-  img/              avatar sticker, screenshot dei progetti, esempi generati
-```
-
-## Regole del sito
-
-- Statico puro: nessun build, nessuna dipendenza esterna, nessun tracker.
-- Si apre con un server HTTP (i moduli ES non funzionano con `file://`):
-
-  ```powershell
-  py -m http.server 8765 --directory .
-  ```
-
-- Tema chiaro/scuro e lingua persistono in `localStorage` con prefisso `marco_`
-  (l'host serve più siti: il prefisso evita collisioni con gli altri progetti).
-- Il sito linka solo progetti **pubblici**: le repository private non sono referenziate.
-- Le immagini si ingrandiscono con click/`Invio`, `←`/`→` navigano, `Esc` chiude.
 
 ## Licenza
 
