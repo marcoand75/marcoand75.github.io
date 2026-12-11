@@ -327,12 +327,11 @@ Snippet asincrono unico nel `<head>` **dopo** `theme-init.js` e **prima** di `st
 
 ```html
 <!-- Google Tag Manager (GTM-XXXXXXXXXX) + Analytics 4 (G-XXXXXXXXXX) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-XXXXXXXXXX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-XXXXXXXXXX"></script>
 ```
 
 - Mai caricare GTM + `gtag.js` separato per evitare doppi conteggi.
