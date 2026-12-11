@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n-title="progetti.title">Progetti pubblici — Marco Andreacchio</title>
-<meta name="description" data-i18n-description="progetti.meta" content="Tutti i progetti pubblici di Marco Andreacchio su GitHub: Sparky-ESP32, AiLocalVoiceServer, Jeveration Studio, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline e LLM Wiki.">
+<title data-i18n-title="progetti.title">Progetti pubblici — Sviluppo — Marco Andreacchio</title>
+<meta name="description" data-i18n-description="progetti.meta" content="I 9 progetti pubblici di Marco Andreacchio su GitHub: OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline e LLM Wiki.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://marcoand75.github.io/progetti.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marco Andreacchio">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Progetti pubblici — Marco Andreacchio">
-<meta property="og:description" content="Tutti i progetti pubblici di Marco Andreacchio su GitHub, con link a repository e siti di progetto.">
+<meta property="og:title" content="Progetti pubblici — Sviluppo — Marco Andreacchio">
+<meta property="og:description" content="Tutti i 9 progetti pubblici di Marco Andreacchio su GitHub, con link a repository e siti di progetto.">
 <meta property="og:url" content="https://marcoand75.github.io/progetti.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Progetti pubblici — Marco Andreacchio">
-<meta name="twitter:description" content="Tutti i progetti pubblici di Marco Andreacchio su GitHub, con link a repository e siti di progetto.">
+<meta name="twitter:title" content="Progetti pubblici — Sviluppo — Marco Andreacchio">
+<meta name="twitter:description" content="Tutti i 9 progetti pubblici di Marco Andreacchio su GitHub, con link a repository e siti di progetto.">
 <script src="assets/theme-init.js"></script>
 <!-- Google Tag Manager (GTM-NPNQKX73) + Analytics 4 (G-54SV2XXSHQ) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NPNQKX73"></script>
@@ -41,12 +41,29 @@
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-      <a href="progetti.html" class="nav-link active" aria-current="page" data-i18n="nav.progetti">Progetti</a>
-      <a href="ia-locale.html" class="nav-link" data-i18n="nav.ia">AI Locale</a>
-      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
-      <a href="infrastruttura.html" class="nav-link" data-i18n="nav.sys">Sistemi e reti</a>
-      <a href="progetti-riservati.html" class="nav-link" data-i18n="nav.riservati">Riservati</a>
-      <a href="contributi.html" class="nav-link" data-i18n="nav.contributi">Contributi</a>
+      <div class="nav-group is-active-area" data-nav-group>
+        <a href="progetti.html" class="nav-link nav-group-link" data-i18n="nav.dev">Sviluppo</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="progetti.html" class="nav-sublink active" aria-current="page" role="menuitem"><span data-i18n="nav.progetti">Catalogo progetti</span><small>9</small></a>
+          <a href="ia-locale.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.ia">AI Locale e MCP</span><small>AI</small></a>
+          <a href="contributi.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.contributi">Fork e contributi</span><small>OSS</small></a>
+          <a href="progetti-riservati.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.riservati">Progetti riservati</span><small>NDA</small></a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <a href="infrastruttura.html" class="nav-link nav-group-link" data-i18n="nav.exp">Esperienza</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="infrastruttura.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.sys">Sistemi e reti</span><small>IT</small></a>
+          <a href="stampa-3d.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.stampa">Stampa 3D</span><small>CAD</small></a>
+        </div>
+      </div>
+      <a href="personale.html" class="nav-link" data-i18n="nav.personale">Personale</a>
       <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -62,18 +79,28 @@
 
 <main id="main-content">
 
+  <div class="subnav-bar">
+    <nav class="subnav wrap" aria-label="Aree tematiche Sviluppo">
+      <span class="subnav-label" data-i18n="nav.dev">Sviluppo</span>
+      <a href="progetti.html" class="subnav-pill active" aria-current="page" data-i18n="nav.progetti">Catalogo progetti</a>
+      <a href="ia-locale.html" class="subnav-pill" data-i18n="nav.ia">AI Locale e MCP</a>
+      <a href="contributi.html" class="subnav-pill" data-i18n="nav.contributi">Fork e contributi</a>
+      <a href="progetti-riservati.html" class="subnav-pill" data-i18n="nav.riservati">Progetti riservati</a>
+    </nav>
+  </div>
+
   <!-- ===== HERO ===== -->
   <section class="hero wrap reveal">
     <div>
-      <span class="hero-kicker"><span class="it">Catalogo filtrabile · 2025–2026</span><span class="en">Filterable catalog · 2025–2026</span></span>
+      <span class="hero-kicker"><span class="it">Area Sviluppo · Catalogo filtrabile</span><span class="en">Development Area · Filterable catalog</span></span>
       <h1><span class="it">Progetti</span><span class="en">Public</span><span class="accent"> <span class="it">pubblici</span><span class="en">projects</span></span></h1>
       <p class="lead">
-        <span class="it">Sette repository pubbliche su GitHub, ognuna con descrizione, linguaggio principale e licenza. I link portano al repository e, quando esiste, al sito di progetto pubblicato su GitHub Pages.</span>
-        <span class="en">Seven public repositories on GitHub, each with description, main language and license. Links point to the repository and, when it exists, to the project website published on GitHub Pages.</span>
+        <span class="it">Nove repository pubbliche su GitHub, inclusi OmniMCP Engine e OmniMCP-Studio: descrizione tecnica, linguaggio, licenza e link diretto al repository e al sito dedicato su GitHub Pages.</span>
+        <span class="en">Nine public GitHub repositories, including OmniMCP Engine and OmniMCP-Studio: technical overview, primary language, license and direct links to the repo and dedicated GitHub Pages site.</span>
       </p>
       <div class="badges">
-        <span class="badge"><b>7</b> <span class="it">repository</span><span class="en">repositories</span></span>
-        <span class="badge"><b>5</b> <span class="it">con sito pubblicato</span><span class="en">with published website</span></span>
+        <span class="badge"><b>9</b> <span class="it">repository</span><span class="en">repositories</span></span>
+        <span class="badge"><b>7</b> <span class="it">con sito pubblicato</span><span class="en">with published website</span></span>
       </div>
     </div>
     <div class="hero-face-wrap reveal" style="transition-delay:.15s">
@@ -89,7 +116,7 @@
       <div>
         <h2><span class="it">Cronologia dei rilasci</span><span class="en">Release timeline</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Dal primo launcher desktop del 2025 ai sistemi AI, robotica ESP32 e compressione semantica del 2026.</span><span class="en">From the first 2025 desktop launcher to 2026 AI systems, ESP32 robotics and semantic compression.</span></p>
+      <p class="section-lead"><span class="it">Dal primo launcher desktop del 2025 ai sistemi AI locali, robotica ESP32, compressione semantica ed ecosistema OmniMCP del 2026.</span><span class="en">From the first 2025 desktop launcher to 2026 local AI systems, ESP32 robotics, semantic compression and the OmniMCP ecosystem.</span></p>
     </div>
     <div class="roadmap reveal-stagger">
       <article class="roadmap-card">
@@ -108,9 +135,9 @@
         <p><span class="it">Robot ESP32-S3 AMOLED con 56 espressioni e server vocale .NET self-hosted.</span><span class="en">ESP32-S3 AMOLED robot with 56 expressions and self-hosted .NET voice server.</span></p>
       </article>
       <article class="roadmap-card">
-        <div class="roadmap-phase"><span class="roadmap-year">2026 · Q3–Q4</span><span class="chip is-cyan">GenAI &amp; LSC</span></div>
-        <h3>Jeveration &amp; LLM Wiki</h3>
-        <p><span class="it">Generazione immagini locale CUDA ~1s e protocollo semantico LSC / HDLF.</span><span class="en">Local CUDA image generation in ~1s and LSC / HDLF semantic compression protocol.</span></p>
+        <div class="roadmap-phase"><span class="roadmap-year">2026 · Q3–Q4</span><span class="chip is-cyan">MCP &amp; GenAI</span></div>
+        <h3>OmniMCP, Jeveration &amp; LSC</h3>
+        <p><span class="it">Router semantico MCP + GUI PySide6, generazione CUDA ~1s e protocollo HDLF.</span><span class="en">MCP semantic router + PySide6 GUI, ~1s CUDA generation and HDLF protocol.</span></p>
       </article>
     </div>
   </section>
@@ -121,21 +148,50 @@
       <div>
         <h2><span class="it">Tutti i progetti</span><span class="en">All projects</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Filtra per categoria, linguaggio o presenza di un sito di progetto dedicato.</span><span class="en">Filter by category, language or dedicated project website.</span></p>
+      <p class="section-lead"><span class="it">Filtra per area tematica (MCP, AI, Hardware, Desktop) o per presenza del sito web dedicato.</span><span class="en">Filter by topic area (MCP, AI, Hardware, Desktop) or dedicated project website.</span></p>
     </div>
 
     <div class="filter-wrap reveal">
       <div class="filter-bar" role="group" aria-label="Filtra progetti">
         <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true"><span class="it">Tutti</span><span class="en">All</span></button>
-        <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; LLM</button>
+        <button class="filter-btn" type="button" data-filter="mcp" aria-pressed="false">MCP &amp; Agents</button>
+        <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false"><span class="it">AI Locale</span><span class="en">Local AI</span></button>
         <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Embedded / Hardware</button>
-        <button class="filter-btn" type="button" data-filter="desktop" aria-pressed="false">Desktop C#</button>
+        <button class="filter-btn" type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
         <button class="filter-btn" type="button" data-filter="live" aria-pressed="false"><span class="it">Con sito web</span><span class="en">With website</span></button>
       </div>
-      <span class="filter-meta"><span data-i18n="filter.showing">Visibili:</span> <b data-filter-count aria-live="polite">7 / 7</b></span>
+      <span class="filter-meta"><span data-i18n="filter.showing">Visibili:</span> <b data-filter-count aria-live="polite">9 / 9</b></span>
     </div>
 
     <div id="projectsGrid" class="grid g2 reveal-stagger">
+
+      <article class="card" data-tags="mcp,ai,live">
+        <h3>OmniMCP Engine</h3>
+        <p><span class="it">Motore di routing semantico per ecosistemi MCP: espone un unico meta-tool <code>semantic_router</code> riducendo il consumo da ~60K a ~3K token grazie a ricerca vettoriale su Qdrant, avvio lazy dei server, progressive schema loading e content offloading. Core di OmniMCP-Studio.</span><span class="en">Semantic router engine for MCP ecosystems: exposes a single <code>semantic_router</code> meta-tool cutting overhead from ~60K to ~3K tokens via Qdrant vector search, lazy server loading, progressive schema loading and content offloading. Core of OmniMCP-Studio.</span></p>
+        <div class="rows">
+          <div class="row"><span class="r-label"><span class="it">Linguaggio</span><span class="en">Language</span></span><span class="r-value mono">Python 3.12+</span></div>
+          <div class="row"><span class="r-label"><span class="it">Licenza</span><span class="en">License</span></span><span class="r-value">MIT</span></div>
+          <div class="row"><span class="r-label"><span class="it">Anno</span><span class="en">Year</span></span><span class="r-value mono">2026</span></div>
+        </div>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn primary sm" href="https://github.com/marcoand75/omnimcp" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="btn ghost sm" href="https://marcoand75.github.io/omnimcp/" target="_blank" rel="noopener noreferrer"><span class="it">Sito</span><span class="en">Website</span></a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="mcp,ai,desktop,live">
+        <h3>OmniMCP-Studio</h3>
+        <p><span class="it">Centro di controllo desktop Windows in PySide6 per OmniMCP: dashboard stato servizio e statistiche per server, gestione e indicizzazione server MCP, editor validato di <code>mcp-servers.json</code> e <code>.env</code>, console log live, multi-connessione HTTP e wizard di primo avvio.</span><span class="en">PySide6 Windows desktop control center for OmniMCP: live service dashboard with per-server stats, MCP server indexing and management, validated <code>mcp-servers.json</code> and <code>.env</code> editors, live log console, multi-client HTTP service and guided setup wizard.</span></p>
+        <div class="rows">
+          <div class="row"><span class="r-label"><span class="it">Linguaggio</span><span class="en">Language</span></span><span class="r-value mono">Python / PySide6</span></div>
+          <div class="row"><span class="r-label"><span class="it">Licenza</span><span class="en">License</span></span><span class="r-value">MIT</span></div>
+          <div class="row"><span class="r-label"><span class="it">Anno</span><span class="en">Year</span></span><span class="r-value mono">2026</span></div>
+        </div>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn primary sm" href="https://github.com/marcoand75/omnimcp-studio" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="btn ghost sm" href="https://marcoand75.github.io/omnimcp-studio/" target="_blank" rel="noopener noreferrer"><span class="it">Sito</span><span class="en">Website</span></a>
+        </div>
+      </article>
 
       <article class="card" data-tags="ai,live">
         <h3>Jeveration Studio</h3>
@@ -219,7 +275,7 @@
         </div>
       </article>
 
-      <article class="card card-wide" data-tags="ai,live">
+      <article class="card card-wide" data-tags="mcp,ai,live">
         <h3>LLM Wiki &amp; LSC</h3>
         <p><span class="it">Protocollo LLM Semantic Compression (LSC) e formato HDLF: trascodifica del linguaggio naturale in nodi logici simbolici per basi di conoscenza e memoria di agenti. Target di risparmio token 60-65%, integrità zero-loss target, prompt encoder/decoder e sito bilingue IT/EN.</span><span class="en">LLM Semantic Compression (LSC) protocol and HDLF format: transcoding natural language into symbolic logical nodes for knowledge bases and agent memory. 60-65% token savings target, zero-loss integrity target, encoder/decoder prompts and a bilingual IT/EN site.</span></p>
         <div class="rows">
@@ -242,8 +298,20 @@
       <div>
         <h2><span class="it">Immagini dai progetti</span><span class="en">Images from the projects</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Il viso AMOLED di Sparky, la dashboard del server vocale, le immagini generate in locale da Jeveration Studio e l'infografica HDLF. (Clicca per ingrandire.)</span><span class="en">Sparky's AMOLED face, the voice server dashboard, images generated locally by Jeveration Studio and the HDLF infographic. (Click to enlarge.)</span></p>
+      <p class="section-lead"><span class="it">L'ecosistema OmniMCP, il viso AMOLED di Sparky, la dashboard del server vocale, le immagini generate in locale da Jeveration Studio e l'infografica HDLF. (Clicca per ingrandire.)</span><span class="en">The OmniMCP ecosystem, Sparky's AMOLED face, the voice server dashboard, images generated locally by Jeveration Studio and the HDLF infographic. (Click to enlarge.)</span></p>
     </div>
+
+    <div class="gallery g2 reveal-stagger" style="margin-bottom:14px">
+      <figure class="shot">
+        <img class="dark-screen fit-contain" src="assets/img/omnimcp-router.svg" alt="Schema architetturale OmniMCP: da ~60.000 token a ~500 token con semantic_router">
+        <figcaption><span class="it">OmniMCP Engine — meta-tool <code>semantic_router</code> con ricerca vettoriale Qdrant e worker ZeroMQ.</span><span class="en">OmniMCP Engine — <code>semantic_router</code> meta-tool with Qdrant vector search and ZeroMQ workers.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img class="dark-screen fit-top" src="assets/img/omnimcp-studio-dashboard.jpg" alt="Dashboard desktop PySide6 di OmniMCP-Studio">
+        <figcaption><span class="it">OmniMCP-Studio — dashboard PySide6 con stato servizio HTTP, server attivi e statistiche tool.</span><span class="en">OmniMCP-Studio — PySide6 dashboard showing HTTP service status, active servers and tool metrics.</span></figcaption>
+      </figure>
+    </div>
+
     <div class="gallery reveal-stagger">
       <figure class="shot">
         <img class="dark-screen fit-contain" src="assets/img/sparky-face.png" alt="Il viso animato di Sparky sul display AMOLED">

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n-title="riservati.title">Progetti riservati — Marco Andreacchio</title>
-<meta name="description" data-i18n-description="riservati.meta" content="Progetti riservati descritti in forma anonima: piattaforme AI locali, visione, 3D, game, dati, automazione.">
+<title data-i18n-title="riservati.title">Progetti riservati — Sviluppo — Marco Andreacchio</title>
+<meta name="description" data-i18n-description="riservati.meta" content="Dossier tecnici anonimi di progetti riservati: piattaforme AI locali, visione, 3D, game, dati e automazione.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://marcoand75.github.io/progetti-riservati.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marco Andreacchio">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Progetti riservati — Marco Andreacchio">
-<meta property="og:description" content="Progetti riservati descritti in forma anonima: piattaforme AI locali, visione, 3D, game, dati, automazione.">
+<meta property="og:title" content="Progetti riservati — Sviluppo — Marco Andreacchio">
+<meta property="og:description" content="Dossier tecnici anonimi di progetti riservati: piattaforme AI locali, visione, 3D, game, dati, automazione.">
 <meta property="og:url" content="https://marcoand75.github.io/progetti-riservati.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Progetti riservati — Marco Andreacchio">
-<meta name="twitter:description" content="Progetti riservati descritti in forma anonima: piattaforme AI locali, visione, 3D, game, dati, automazione.">
+<meta name="twitter:title" content="Progetti riservati — Sviluppo — Marco Andreacchio">
+<meta name="twitter:description" content="Dossier tecnici anonimi di progetti riservati: piattaforme AI locali, visione, 3D, game, dati, automazione.">
 <script src="assets/theme-init.js"></script>
 <!-- Google Tag Manager (GTM-NPNQKX73) + Analytics 4 (G-54SV2XXSHQ) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NPNQKX73"></script>
@@ -41,12 +41,29 @@
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-      <a href="progetti.html" class="nav-link" data-i18n="nav.progetti">Progetti</a>
-      <a href="ia-locale.html" class="nav-link" data-i18n="nav.ia">AI Locale</a>
-      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
-      <a href="infrastruttura.html" class="nav-link" data-i18n="nav.sys">Sistemi e reti</a>
-      <a href="progetti-riservati.html" class="nav-link active" aria-current="page" data-i18n="nav.riservati">Riservati</a>
-      <a href="contributi.html" class="nav-link" data-i18n="nav.contributi">Contributi</a>
+      <div class="nav-group is-active-area" data-nav-group>
+        <a href="progetti.html" class="nav-link nav-group-link" data-i18n="nav.dev">Sviluppo</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="progetti.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.progetti">Catalogo progetti</span><small>9</small></a>
+          <a href="ia-locale.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.ia">AI Locale e MCP</span><small>AI</small></a>
+          <a href="contributi.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.contributi">Fork e contributi</span><small>OSS</small></a>
+          <a href="progetti-riservati.html" class="nav-sublink active" aria-current="page" role="menuitem"><span data-i18n="nav.riservati">Progetti riservati</span><small>NDA</small></a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <a href="infrastruttura.html" class="nav-link nav-group-link" data-i18n="nav.exp">Esperienza</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="infrastruttura.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.sys">Sistemi e reti</span><small>IT</small></a>
+          <a href="stampa-3d.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.stampa">Stampa 3D</span><small>CAD</small></a>
+        </div>
+      </div>
+      <a href="personale.html" class="nav-link" data-i18n="nav.personale">Personale</a>
       <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -62,9 +79,19 @@
 
 <main id="main-content">
 
+  <div class="subnav-bar">
+    <nav class="subnav wrap" aria-label="Aree tematiche Sviluppo">
+      <span class="subnav-label" data-i18n="nav.dev">Sviluppo</span>
+      <a href="progetti.html" class="subnav-pill" data-i18n="nav.progetti">Catalogo progetti</a>
+      <a href="ia-locale.html" class="subnav-pill" data-i18n="nav.ia">AI Locale e MCP</a>
+      <a href="contributi.html" class="subnav-pill" data-i18n="nav.contributi">Fork e contributi</a>
+      <a href="progetti-riservati.html" class="subnav-pill active" aria-current="page" data-i18n="nav.riservati">Progetti riservati</a>
+    </nav>
+  </div>
+
   <section class="hero wrap reveal">
     <div>
-      <span class="hero-kicker"><span class="it">Dossier tecnici · Architetture private</span><span class="en">Technical dossiers · Private architectures</span></span>
+      <span class="hero-kicker"><span class="it">Area Sviluppo · Dossier tecnici privati</span><span class="en">Development Area · Private technical dossiers</span></span>
       <h1><span class="it">Progetti riservati</span><span class="en">Private projects</span></h1>
       <p class="lead">
         <span class="it">Lavori reali, sviluppati per uso personale o per piccole aziende: descritti in forma anonima, senza nomi e senza link ai repository. Specifiche tecniche complete qui.</span>

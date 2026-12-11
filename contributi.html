@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n-title="contributi.title">Fork e contributi — Marco Andreacchio</title>
-<meta name="description" data-i18n-description="contributi.meta" content="I fork pubblici di Marco Andreacchio: cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali da cui derivano.">
+<title data-i18n-title="contributi.title">Fork e contributi — Sviluppo — Marco Andreacchio</title>
+<meta name="description" data-i18n-description="contributi.meta" content="Fork e derivazioni open source di Marco Andreacchio: omnimcp, cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://marcoand75.github.io/contributi.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marco Andreacchio">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Fork e contributi — Marco Andreacchio">
-<meta property="og:description" content="I fork pubblici di Marco Andreacchio, con i progetti originali da cui derivano.">
+<meta property="og:title" content="Fork e contributi — Sviluppo — Marco Andreacchio">
+<meta property="og:description" content="Fork e derivazioni open source di Marco Andreacchio, con i progetti originali da cui derivano.">
 <meta property="og:url" content="https://marcoand75.github.io/contributi.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Fork e contributi — Marco Andreacchio">
-<meta name="twitter:description" content="I fork pubblici di Marco Andreacchio, con i progetti originali da cui derivano.">
+<meta name="twitter:title" content="Fork e contributi — Sviluppo — Marco Andreacchio">
+<meta name="twitter:description" content="Fork e derivazioni open source di Marco Andreacchio, con i progetti originali da cui derivano.">
 <script src="assets/theme-init.js"></script>
 <!-- Google Tag Manager (GTM-NPNQKX73) + Analytics 4 (G-54SV2XXSHQ) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NPNQKX73"></script>
@@ -41,12 +41,29 @@
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-      <a href="progetti.html" class="nav-link" data-i18n="nav.progetti">Progetti</a>
-      <a href="ia-locale.html" class="nav-link" data-i18n="nav.ia">AI Locale</a>
-      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
-      <a href="infrastruttura.html" class="nav-link" data-i18n="nav.sys">Sistemi e reti</a>
-      <a href="progetti-riservati.html" class="nav-link" data-i18n="nav.riservati">Riservati</a>
-      <a href="contributi.html" class="nav-link active" aria-current="page" data-i18n="nav.contributi">Contributi</a>
+      <div class="nav-group is-active-area" data-nav-group>
+        <a href="progetti.html" class="nav-link nav-group-link" data-i18n="nav.dev">Sviluppo</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="progetti.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.progetti">Catalogo progetti</span><small>9</small></a>
+          <a href="ia-locale.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.ia">AI Locale e MCP</span><small>AI</small></a>
+          <a href="contributi.html" class="nav-sublink active" aria-current="page" role="menuitem"><span data-i18n="nav.contributi">Fork e contributi</span><small>OSS</small></a>
+          <a href="progetti-riservati.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.riservati">Progetti riservati</span><small>NDA</small></a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <a href="infrastruttura.html" class="nav-link nav-group-link" data-i18n="nav.exp">Esperienza</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="infrastruttura.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.sys">Sistemi e reti</span><small>IT</small></a>
+          <a href="stampa-3d.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.stampa">Stampa 3D</span><small>CAD</small></a>
+        </div>
+      </div>
+      <a href="personale.html" class="nav-link" data-i18n="nav.personale">Personale</a>
       <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -62,17 +79,28 @@
 
 <main id="main-content">
 
+  <div class="subnav-bar">
+    <nav class="subnav wrap" aria-label="Aree tematiche Sviluppo">
+      <span class="subnav-label" data-i18n="nav.dev">Sviluppo</span>
+      <a href="progetti.html" class="subnav-pill" data-i18n="nav.progetti">Catalogo progetti</a>
+      <a href="ia-locale.html" class="subnav-pill" data-i18n="nav.ia">AI Locale e MCP</a>
+      <a href="contributi.html" class="subnav-pill active" aria-current="page" data-i18n="nav.contributi">Fork e contributi</a>
+      <a href="progetti-riservati.html" class="subnav-pill" data-i18n="nav.riservati">Progetti riservati</a>
+    </nav>
+  </div>
+
   <!-- ===== HERO ===== -->
   <section class="hero wrap reveal">
     <div>
-      <span class="hero-kicker"><span class="it">Open Source · Upstream → Fork</span><span class="en">Open Source · Upstream → Fork</span></span>
+      <span class="hero-kicker"><span class="it">Area Sviluppo · Upstream → Fork</span><span class="en">Development Area · Upstream → Fork</span></span>
       <h1><span class="it">Fork e</span><span class="en">Forks and</span><span class="accent"> <span class="it">contributi</span><span class="en">contributions</span></span></h1>
       <p class="lead">
-        <span class="it">Fork pubblici di progetti altrui a cui ho aggiunto funzionalità: il lavoro originale resta nei repository upstream, qui trovi le mie versioni. Ogni fork linka anche il progetto da cui deriva.</span>
-        <span class="en">Public forks of other people's projects where I added functionality: the original work lives in the upstream repositories, here you find my versions. Each fork also links to the project it comes from.</span>
+        <span class="it">Fork pubblici e derivazioni open source di progetti altrui a cui ho aggiunto estensioni o adattamenti: il lavoro originale resta nei repository upstream, qui trovi le mie versioni.</span>
+        <span class="en">Public forks and open-source derivations of other projects where I added features or hardening: original work lives in the upstream repositories, here you find my versions.</span>
       </p>
       <div class="badges">
-        <span class="badge"><b>3</b> <span class="it">fork pubblici</span><span class="en">public forks</span></span>
+        <span class="badge"><b>3</b> <span class="it">fork GitHub</span><span class="en">GitHub forks</span></span>
+        <span class="badge"><b>1</b> <span class="it">derivazione engine</span><span class="en">hardened derivation</span></span>
       </div>
     </div>
     <div class="hero-face-wrap reveal" style="transition-delay:.15s">
@@ -88,10 +116,24 @@
       <div>
         <h2><span class="it">Diramazioni &amp; fork pubblici</span><span class="en">Lineage &amp; public forks</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Ogni scheda mostra il repository upstream di origine, la diramazione personale e la piattaforma hardware di riferimento.</span><span class="en">Each card shows the upstream origin repository, the personal branch and the target hardware platform.</span></p>
+      <p class="section-lead"><span class="it">Ogni scheda mostra il repository upstream di origine, la diramazione personale e la piattaforma o ruolo di riferimento.</span><span class="en">Each card shows the upstream origin repository, the personal branch and the target platform or role.</span></p>
     </div>
 
-    <div class="grid g3 reveal-stagger">
+    <div class="grid g2 reveal-stagger">
+
+      <article class="fork-card">
+        <div class="fork-lineage">
+          <span class="fork-up">upstream: milkymap/omnimcp</span>
+          <span class="fork-down">↳ marcoand75/omnimcp</span>
+        </div>
+        <h3>OmniMCP Engine</h3>
+        <p><span class="it">Versione personalizzata e rafforzata del router semantico MCP, progettata come core vendored per OmniMCP-Studio con gestione multi-connessione HTTP, logging e fix operativi Windows.</span><span class="en">Customized and hardened version of the semantic MCP router, engineered as the vendored core for OmniMCP-Studio with HTTP multi-connection handling, logging and Windows stability fixes.</span></p>
+        <div class="chips"><span class="chip">Python</span><span class="chip is-teal">MCP Router</span><span class="chip">MIT</span></div>
+        <div class="cta">
+          <a class="btn primary sm" href="https://github.com/marcoand75/omnimcp" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio repository</a>
+          <a class="btn ghost sm" href="https://github.com/milkymap/omnimcp" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
+        </div>
+      </article>
 
       <article class="fork-card">
         <div class="fork-lineage">
@@ -102,7 +144,7 @@
         <p><span class="it">Fork con funzionalità aggiuntive di CPR-VCODEX, il launcher/homebrew per console portatili. Le modifiche restano sperimentali: il progetto originale è il riferimento principale.</span><span class="en">Fork with additional functionality of CPR-VCODEX, the handheld console launcher/homebrew. My changes stay experimental: the original project is the primary reference.</span></p>
         <div class="chips"><span class="chip">C</span><span class="chip is-teal">Handheld</span><span class="chip">Experimental</span></div>
         <div class="cta">
-          <a class="btn primary sm" href="https://github.com/marcoand75/cpr-vcodex-steroids" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio fork</a>
+          <a class="btn primary sm" href="https://github.com/marcoand75/cpr-vcodex-steroids" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio repository</a>
           <a class="btn ghost sm" href="https://github.com/franssjz/cpr-vcodex" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
         </div>
       </article>
@@ -116,7 +158,7 @@
         <p><span class="it">Fork del SDK hardware-independent per firmware di lettori e-paper. Utile come riferimento per progetti di reader su ESP32 con display a inchiostro elettronico.</span><span class="en">Fork of the hardware-independent SDK for e-paper reader firmware. Useful as a reference for ESP32 e-ink reader projects.</span></p>
         <div class="chips"><span class="chip">C++</span><span class="chip is-teal">ESP32 E-Ink</span><span class="chip">SDK</span></div>
         <div class="cta">
-          <a class="btn primary sm" href="https://github.com/marcoand75/freeink-sdk" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio fork</a>
+          <a class="btn primary sm" href="https://github.com/marcoand75/freeink-sdk" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio repository</a>
           <a class="btn ghost sm" href="https://github.com/uxjulia/freeink-sdk" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
         </div>
       </article>
@@ -130,7 +172,7 @@
         <p><span class="it">Fork del celebre tool per Steam Deck su Windows: controllo ventola, overlay, gestione energia e Steam Controller. Mantenuto come riferimento per il controllo hardware su piattaforma Steam.</span><span class="en">Fork of the well-known Steam Deck tool for Windows: fan control, overlay, power management and Steam Controller. Kept as a reference for hardware control on the Steam platform.</span></p>
         <div class="chips"><span class="chip">C#</span><span class="chip is-teal">Steam Deck</span><span class="chip">Windows</span></div>
         <div class="cta">
-          <a class="btn primary sm" href="https://github.com/marcoand75/steam-deck-tools" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio fork</a>
+          <a class="btn primary sm" href="https://github.com/marcoand75/steam-deck-tools" target="_blank" rel="noopener noreferrer" data-i18n="contributi.fork">Il mio repository</a>
           <a class="btn ghost sm" href="https://github.com/ayufan/steam-deck-tools" target="_blank" rel="noopener noreferrer" data-i18n="contributi.upstream">Progetto originale</a>
         </div>
       </article>
@@ -141,8 +183,8 @@
   <!-- ===== NOTA ===== -->
   <section id="nota" class="wrap">
     <div class="note reveal">
-      <span class="it"><b>Nota.</b> Le repository private di Marco non sono collegate da questo sito: qui compaiono solo i progetti pubblici. Per il codice di un progetto specifico, il link al repository è il punto d'ingresso ufficiale.</span>
-      <span class="en"><b>Note.</b> Marco's private repositories are not linked from this site: only public projects appear here. For a specific project's code, the repository link is the official entry point.</span>
+      <span class="it"><b>Nota.</b> Le repository private di Marco non sono collegate da questo sito: qui compaiono solo i progetti pubblici. Per i lavori non pubblici sono disponibili i <a href="progetti-riservati.html">dossier anonimi</a>.</span>
+      <span class="en"><b>Note.</b> Marco's private repositories are not linked from this site: only public projects appear here. For non-public work, see the <a href="progetti-riservati.html">anonymous dossiers</a>.</span>
     </div>
   </section>
 

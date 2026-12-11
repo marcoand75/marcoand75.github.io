@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n-title="ia.title">AI Locale — Marco Andreacchio</title>
-<meta name="description" data-i18n-description="ia.meta" content="AI locale: ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking eseguiti sull'hardware locale di Marco.">
+<title data-i18n-title="ia.title">AI Locale e MCP — Sviluppo — Marco Andreacchio</title>
+<meta name="description" data-i18n-description="ia.meta" content="AI locale e MCP: OmniMCP semantic router, ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e inferenza offline.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://marcoand75.github.io/ia-locale.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marco Andreacchio">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="AI Locale — Marco Andreacchio">
-<meta property="og:description" content="AI locale: ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking sull'hardware locale.">
+<meta property="og:title" content="AI Locale e MCP — Sviluppo — Marco Andreacchio">
+<meta property="og:description" content="AI locale e MCP: OmniMCP semantic router, ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e inferenza offline.">
 <meta property="og:url" content="https://marcoand75.github.io/ia-locale.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI Locale — Marco Andreacchio">
-<meta name="twitter:description" content="AI locale: ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e tracking sull'hardware locale.">
+<meta name="twitter:title" content="AI Locale e MCP — Sviluppo — Marco Andreacchio">
+<meta name="twitter:description" content="AI locale e MCP: OmniMCP semantic router, ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e inferenza offline.">
 <script src="assets/theme-init.js"></script>
 <!-- Google Tag Manager (GTM-NPNQKX73) + Analytics 4 (G-54SV2XXSHQ) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NPNQKX73"></script>
@@ -41,12 +41,29 @@
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-      <a href="progetti.html" class="nav-link" data-i18n="nav.progetti">Progetti</a>
-      <a href="ia-locale.html" class="nav-link active" aria-current="page" data-i18n="nav.ia">AI Locale</a>
-      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
-      <a href="infrastruttura.html" class="nav-link" data-i18n="nav.sys">Sistemi e reti</a>
-      <a href="progetti-riservati.html" class="nav-link" data-i18n="nav.riservati">Riservati</a>
-      <a href="contributi.html" class="nav-link" data-i18n="nav.contributi">Contributi</a>
+      <div class="nav-group is-active-area" data-nav-group>
+        <a href="progetti.html" class="nav-link nav-group-link" data-i18n="nav.dev">Sviluppo</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="progetti.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.progetti">Catalogo progetti</span><small>9</small></a>
+          <a href="ia-locale.html" class="nav-sublink active" aria-current="page" role="menuitem"><span data-i18n="nav.ia">AI Locale e MCP</span><small>AI</small></a>
+          <a href="contributi.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.contributi">Fork e contributi</span><small>OSS</small></a>
+          <a href="progetti-riservati.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.riservati">Progetti riservati</span><small>NDA</small></a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <a href="infrastruttura.html" class="nav-link nav-group-link" data-i18n="nav.exp">Esperienza</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="infrastruttura.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.sys">Sistemi e reti</span><small>IT</small></a>
+          <a href="stampa-3d.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.stampa">Stampa 3D</span><small>CAD</small></a>
+        </div>
+      </div>
+      <a href="personale.html" class="nav-link" data-i18n="nav.personale">Personale</a>
       <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -62,19 +79,30 @@
 
 <main id="main-content">
 
+  <div class="subnav-bar">
+    <nav class="subnav wrap" aria-label="Aree tematiche Sviluppo">
+      <span class="subnav-label" data-i18n="nav.dev">Sviluppo</span>
+      <a href="progetti.html" class="subnav-pill" data-i18n="nav.progetti">Catalogo progetti</a>
+      <a href="ia-locale.html" class="subnav-pill active" aria-current="page" data-i18n="nav.ia">AI Locale e MCP</a>
+      <a href="contributi.html" class="subnav-pill" data-i18n="nav.contributi">Fork e contributi</a>
+      <a href="progetti-riservati.html" class="subnav-pill" data-i18n="nav.riservati">Progetti riservati</a>
+    </nav>
+  </div>
+
   <section class="hero wrap reveal">
     <div>
-      <span class="hero-kicker"><span class="it">Pipeline &amp; Stack locale · Zero Cloud</span><span class="en">Local Pipelines &amp; Stack · Zero Cloud</span></span>
-      <h1><span class="it">AI Locale</span><span class="en">Local AI</span></h1>
+      <span class="hero-kicker"><span class="it">Area Sviluppo · AI Locale &amp; MCP</span><span class="en">Development Area · Local AI &amp; MCP</span></span>
+      <h1><span class="it">AI Locale &amp; MCP</span><span class="en">Local AI &amp; MCP</span></h1>
       <p class="lead">
-        <span class="it">LLM, generazione immagini, training e rilevamento eseguiti in locale, sul proprio hardware: ComfyUI, YOLOX, modelli quantizzati, pipeline on-device.</span>
-        <span class="en">LLMs, image generation, training and detection running locally on personal hardware: ComfyUI, YOLOX, quantized models, on-device pipelines.</span>
+        <span class="it">Orchestrazione agenti con OmniMCP, LLM locali, generazione immagini, training YOLOX e rilevamento realtime: tutto eseguito sul proprio hardware, senza cloud obbligatori.</span>
+        <span class="en">Agent orchestration with OmniMCP, local LLMs, image generation, YOLOX training and real-time detection: all running on personal hardware with zero mandatory cloud.</span>
       </p>
       <div class="cta">
         <a class="btn primary" href="progetti.html"><span data-i18n="home.hero.cta.progetti">Vedi i progetti</span></a>
         <a class="btn ghost" href="mailto:marcoand75@gmail.com"><span data-i18n="home.hero.cta.contatti">Contattami</span></a>
       </div>
       <div class="badges">
+        <span class="badge"><b>OmniMCP</b></span>
         <span class="badge"><b>ComfyUI</b></span>
         <span class="badge"><b>YOLOX</b></span>
         <span class="badge"><b>llama.cpp</b></span>
@@ -94,17 +122,43 @@
       <div>
         <h2><span class="it">Architettura delle pipeline</span><span class="en">Pipeline architecture</span></h2>
       </div>
-      <p class="section-lead"><span class="it">Seleziona una pipeline per esplorare i quattro stadi dall'input al risultato finale, interamente su GPU/CPU locali.</span><span class="en">Select a pipeline to inspect the four stages from input to final output, running entirely on local GPU/CPU.</span></p>
+      <p class="section-lead"><span class="it">Seleziona una delle quattro architetture per esplorare gli stadi dall'input al risultato finale, interamente su hardware locale.</span><span class="en">Select one of the four architectures to inspect all stages from input to output on local hardware.</span></p>
     </div>
 
     <div class="pipeline-box reveal" data-pipeline>
       <div class="tab-bar" role="tablist" aria-label="Pipeline AI locali">
-        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="pipe-gen" id="pipebtn-gen" type="button" data-pipe-btn="gen"><span class="it">1. Generazione immagini</span><span class="en">1. Image generation</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-vis" id="pipebtn-vis" type="button" data-pipe-btn="vis"><span class="it">2. Visione &amp; Tracking</span><span class="en">2. Vision &amp; Tracking</span></button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-voice" id="pipebtn-voice" type="button" data-pipe-btn="voice"><span class="it">3. Voce &amp; LLM Offline</span><span class="en">3. Offline Voice &amp; LLM</span></button>
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="pipe-mcp" id="pipebtn-mcp" type="button" data-pipe-btn="mcp"><span class="it">1. Semantic Router MCP</span><span class="en">1. MCP Semantic Router</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-gen" id="pipebtn-gen" type="button" data-pipe-btn="gen"><span class="it">2. Generazione immagini</span><span class="en">2. Image generation</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-vis" id="pipebtn-vis" type="button" data-pipe-btn="vis"><span class="it">3. Visione &amp; Tracking</span><span class="en">3. Vision &amp; Tracking</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pipe-voice" id="pipebtn-voice" type="button" data-pipe-btn="voice"><span class="it">4. Voce &amp; LLM Offline</span><span class="en">4. Offline Voice &amp; LLM</span></button>
       </div>
 
-      <div class="tab-panel active" role="tabpanel" id="pipe-gen" aria-labelledby="pipebtn-gen" data-pipe-panel="gen">
+      <div class="tab-panel active" role="tabpanel" id="pipe-mcp" aria-labelledby="pipebtn-mcp" data-pipe-panel="mcp">
+        <div class="pipeline-stages">
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">01 · Gateway</span>
+            <b>semantic_router</b>
+            <p><span class="it">Un solo meta-tool (~500 token) al posto di 60K+ token di schemi statici.</span><span class="en">One meta-tool (~500 tokens) replacing 60K+ tokens of static tool schemas.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">02 · Vector Index</span>
+            <b>Qdrant Search</b>
+            <p><span class="it">Ricerca semantica per intento sui tool indicizzati di tutti i server MCP.</span><span class="en">Intent-based semantic search across indexed tools from every MCP server.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">03 · Workers</span>
+            <b>Lazy &amp; ZeroMQ</b>
+            <p><span class="it">Avvio su richiesta dei server MCP e caricamento progressivo dello schema JSON.</span><span class="en">On-demand MCP server startup with progressive JSON schema disclosure.</span></p>
+          </div>
+          <div class="pipeline-stage">
+            <span class="pipeline-stage-num">04 · Control UI</span>
+            <b>OmniMCP-Studio</b>
+            <p><span class="it">Dashboard PySide6 Windows per server, configurazione, log live e multi-client HTTP.</span><span class="en">Windows PySide6 dashboard for servers, config, live logs and multi-client HTTP.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="pipe-gen" aria-labelledby="pipebtn-gen" data-pipe-panel="gen" hidden>
         <div class="pipeline-stages">
           <div class="pipeline-stage">
             <span class="pipeline-stage-num">01 · Input</span>
@@ -178,6 +232,44 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== ECOSISTEMA OMNIMCP ===== -->
+  <section id="omnimcp" class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="it">Orchestrazione MCP: OmniMCP</span><span class="en">MCP Orchestration: OmniMCP</span></h2>
+      </div>
+      <p class="section-lead"><span class="it">Due repository coordinati per dare agli agenti AI accesso a decine di server MCP mantenendo intatto il prompt caching e riducendo l'uso di token.</span><span class="en">Two coordinated repositories giving AI agents access to dozens of MCP servers while preserving prompt caching and slashing token overhead.</span></p>
+    </div>
+    <div class="grid g2 reveal-stagger">
+      <article class="card">
+        <h3>OmniMCP Engine</h3>
+        <p><span class="it">Motore semantico Python con ricerca vettoriale Qdrant, avvio lazy dei server e content offloading automatico per file e immagini pesanti.</span><span class="en">Python semantic engine with Qdrant vector search, lazy server startup and automatic content offloading for large files and images.</span></p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Qdrant</span><span class="chip">FastMCP</span><span class="chip">ZeroMQ</span></div>
+        <div class="shot" style="margin-top:14px">
+          <img class="dark-screen fit-contain" src="assets/img/omnimcp-router.svg" alt="Schema architetturale OmniMCP semantic_router">
+          <figcaption><span class="it">Riduzione da ~60K a ~500 token tramite meta-tool unico <code>semantic_router</code>.</span><span class="en">Context reduction from ~60K to ~500 tokens via the single <code>semantic_router</code> meta-tool.</span></figcaption>
+        </div>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn primary sm" href="https://github.com/marcoand75/omnimcp" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="btn ghost sm" href="https://marcoand75.github.io/omnimcp/" target="_blank" rel="noopener noreferrer"><span class="it">Sito</span><span class="en">Website</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>OmniMCP-Studio</h3>
+        <p><span class="it">Applicazione desktop PySide6 per controllare l'ambiente MCP: stato server, indicizzazione, editor JSON/.env validati, log live e wizard iniziale.</span><span class="en">PySide6 desktop app to control the MCP environment: server status, indexing, validated JSON/.env editors, live logs and setup wizard.</span></p>
+        <div class="chips"><span class="chip">PySide6</span><span class="chip">Windows</span><span class="chip">HTTP Multi-Client</span></div>
+        <div class="shot" style="margin-top:14px">
+          <img class="dark-screen fit-top" src="assets/img/omnimcp-studio-dashboard.jpg" alt="Interfaccia dashboard di OmniMCP-Studio">
+          <figcaption><span class="it">Controllo centralizzato di 30+ server MCP, code e statistiche live in tempo reale.</span><span class="en">Centralized control over 30+ MCP servers, queues and real-time live statistics.</span></figcaption>
+        </div>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn primary sm" href="https://github.com/marcoand75/omnimcp-studio" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="btn ghost sm" href="https://marcoand75.github.io/omnimcp-studio/" target="_blank" rel="noopener noreferrer"><span class="it">Sito</span><span class="en">Website</span></a>
+        </div>
+      </article>
     </div>
   </section>
 
