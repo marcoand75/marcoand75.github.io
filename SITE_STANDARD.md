@@ -26,7 +26,7 @@ L'ecosistema su `marcoand75.github.io` segue una topologia **Hub & Spoke** chiar
    - Contiene collegamenti diretti verso **tutti** i siti di progetto e i repository pubblici, organizzati nella mappa dell'ecosistema (`#ecosistema`), in `#evidenza` e nel catalogo [progetti.html](progetti.html).
    - **Indipendenza**: il sito principale non carica asset o script dai siti di progetto e deve funzionare autonomamente anche se un sottosito viene rimosso o rinominato.
 
-2. **Siti di progetto (Spoke)**: ogni progetto con documentazione/demo dedicata vive nella propria repository (es. `https://marcoand75.github.io/omnimcp-engine/`, `.../omnimcp-studio/`, `.../Sparky-ESP32/`, `.../AiLocalVoiceServer/`, `.../jeveration-studio/`, `.../QuickLaunch/`, `.../marcoand75-llmwiki/`).
+2. **Siti di progetto (Spoke)**: ogni progetto con documentazione/demo dedicata vive nella propria repository (es. `https://marcoand75.github.io/omnimcp/`, `.../omnimcp-studio/`, `.../Sparky-ESP32/`, `.../AiLocalVoiceServer/`, `.../jeveration-studio/`, `.../QuickLaunch/`, `.../marcoand75-llmwiki/`).
    - **Regola obbligatoria di backlink**: ogni sito di progetto deve includere un collegamento esplicito e visibile al sito principale in **due posizioni fisse**:
      1. **Nella nav**, subito dopo il brand:
         ```html

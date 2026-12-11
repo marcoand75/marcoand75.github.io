@@ -5,7 +5,7 @@ Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: hub centra
 ## Architettura Hub & Spoke
 
 - **Sito principale (Hub)**: [`https://marcoand75.github.io/`](https://marcoand75.github.io/) — presenta l'ecosistema, le 3 macro-aree e il percorso evolutivo.
-- **Siti di progetto (Spoke)**: ogni repository con sito GitHub Pages (`omnimcp-engine`, `omnimcp-studio`, `Sparky-ESP32`, `AiLocalVoiceServer`, `jeveration-studio`, `QuickLaunch`, `marcoand75-llmwiki`) include un **backlink obbligatorio** verso questo hub nella barra di navigazione e nel footer.
+- **Siti di progetto (Spoke)**: ogni repository con sito GitHub Pages (`omnimcp`, `omnimcp-studio`, `Sparky-ESP32`, `AiLocalVoiceServer`, `jeveration-studio`, `QuickLaunch`, `marcoand75-llmwiki`) include un **backlink obbligatorio** verso questo hub nella barra di navigazione e nel footer.
 
 ## Standard di riferimento
 
@@ -22,7 +22,7 @@ Sito personale statico e bilingue (IT/EN) pubblicato su GitHub Pages: hub centra
 - **Area Sviluppo** (divisa per aree tematiche):
   - `progetti.html` — Catalogo pubblico filtrabile (9 repository: *OmniMCP Engine*, *OmniMCP-Studio*, *Jeveration Studio*, *Sparky-ESP32*, *AiLocalVoiceServer*, *QuickLaunch*, *Lego Mosaic Creator*, *AI Chatbot Offline*, *LLM Wiki & LSC*) + timeline rilasci.
   - `ia-locale.html` — *AI Locale & MCP*: pipeline interattive (Generazione immagini, Visione YOLOX, Voce/LLM offline, Semantic Router MCP), ComfyUI e tracking.
-  - `contributi.html` — *Fork & Open Source*: derivazioni e fork (`omnimcp-engine`, `cpr-vcodex-steroids`, `freeink-sdk`, `steam-deck-tools`) con link ai repository originali.
+  - `contributi.html` — *Fork & Open Source*: derivazioni e fork (`omnimcp`, `cpr-vcodex-steroids`, `freeink-sdk`, `steam-deck-tools`) con link ai repository originali.
   - `progetti-riservati.html` — *Dossier riservati*: architetture private anonime (`PRJ-01`..`PRJ-06`) e processo operativo in 4 fasi.
 - **Area Esperienza**:
   - `infrastruttura.html` — *Sistemi e reti*: mappa topologica interattiva a 5 livelli sincronizzata ai dettagli tecnici + flusso end-to-end.
