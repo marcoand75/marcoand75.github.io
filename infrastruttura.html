@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n-title="sys.title">Sistemi e reti — Marco Andreacchio</title>
+<title data-i18n-title="sys.title">Sistemi e reti — Esperienza — Marco Andreacchio</title>
 <meta name="description" data-i18n-description="sys.meta" content="Sistemi e reti per ambito: rete e perimetro, identità e dominio, dati e database, servizi e applicazioni, accesso remoto e supporto.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://marcoand75.github.io/infrastruttura.html">
@@ -41,12 +41,29 @@
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-      <a href="progetti.html" class="nav-link" data-i18n="nav.progetti">Progetti</a>
-      <a href="ia-locale.html" class="nav-link" data-i18n="nav.ia">AI Locale</a>
-      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
-      <a href="infrastruttura.html" class="nav-link active" aria-current="page" data-i18n="nav.sys">Sistemi e reti</a>
-      <a href="progetti-riservati.html" class="nav-link" data-i18n="nav.riservati">Riservati</a>
-      <a href="contributi.html" class="nav-link" data-i18n="nav.contributi">Contributi</a>
+      <div class="nav-group" data-nav-group>
+        <a href="progetti.html" class="nav-link nav-group-link" data-i18n="nav.dev">Sviluppo</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="progetti.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.progetti">Catalogo progetti</span><small>9</small></a>
+          <a href="ia-locale.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.ia">AI Locale e MCP</span><small>AI</small></a>
+          <a href="contributi.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.contributi">Fork e contributi</span><small>OSS</small></a>
+          <a href="progetti-riservati.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.riservati">Progetti riservati</span><small>NDA</small></a>
+        </div>
+      </div>
+      <div class="nav-group is-active-area" data-nav-group>
+        <a href="infrastruttura.html" class="nav-link nav-group-link" data-i18n="nav.exp">Esperienza</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="infrastruttura.html" class="nav-sublink active" aria-current="page" role="menuitem"><span data-i18n="nav.sys">Sistemi e reti</span><small>IT</small></a>
+          <a href="stampa-3d.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.stampa">Stampa 3D</span><small>CAD</small></a>
+        </div>
+      </div>
+      <a href="personale.html" class="nav-link" data-i18n="nav.personale">Personale</a>
       <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -62,9 +79,17 @@
 
 <main id="main-content">
 
+  <div class="subnav-bar">
+    <nav class="subnav wrap" aria-label="Aree tematiche Esperienza">
+      <span class="subnav-label" data-i18n="nav.exp">Esperienza</span>
+      <a href="infrastruttura.html" class="subnav-pill active" aria-current="page" data-i18n="nav.sys">Sistemi e reti</a>
+      <a href="stampa-3d.html" class="subnav-pill" data-i18n="nav.stampa">Stampa 3D</a>
+    </nav>
+  </div>
+
   <section class="hero wrap reveal">
     <div>
-      <span class="hero-kicker"><span class="it">Topologia &amp; Livelli · Infrastruttura</span><span class="en">Topology &amp; Layers · Infrastructure</span></span>
+      <span class="hero-kicker"><span class="it">Area Esperienza · Sistemi &amp; Reti</span><span class="en">Experience Area · Systems &amp; Networks</span></span>
       <h1><span class="it">Sistemi e reti</span><span class="en">Systems and networks</span></h1>
       <p class="lead">
         <span class="it">Infrastruttura privata e aziendale per ambito: rete e perimetro, identità e dominio, dati e database, servizi e applicazioni, accesso remoto e supporto. Ogni ambito ha regole, procedure e documentazione.</span>

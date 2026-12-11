@@ -2,37 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://marcoand75.github.io/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://marcoand75.github.io/progetti.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://marcoand75.github.io/ia-locale.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://marcoand75.github.io/contributi.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://marcoand75.github.io/progetti-riservati.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://marcoand75.github.io/infrastruttura.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://marcoand75.github.io/stampa-3d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marcoand75.github.io/infrastruttura.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://marcoand75.github.io/progetti-riservati.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://marcoand75.github.io/contributi.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.6</priority>
+    <loc>https://marcoand75.github.io/personale.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

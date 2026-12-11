@@ -31,12 +31,29 @@
     </button>
     <div id="navLinks" class="nav-links">
       <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
-      <a href="progetti.html" class="nav-link" data-i18n="nav.progetti">Progetti</a>
-      <a href="ia-locale.html" class="nav-link" data-i18n="nav.ia">AI Locale</a>
-      <a href="stampa-3d.html" class="nav-link" data-i18n="nav.stampa">Stampa 3D</a>
-      <a href="infrastruttura.html" class="nav-link" data-i18n="nav.sys">Sistemi e reti</a>
-      <a href="progetti-riservati.html" class="nav-link" data-i18n="nav.riservati">Riservati</a>
-      <a href="contributi.html" class="nav-link" data-i18n="nav.contributi">Contributi</a>
+      <div class="nav-group" data-nav-group>
+        <a href="progetti.html" class="nav-link nav-group-link" data-i18n="nav.dev">Sviluppo</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="progetti.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.progetti">Catalogo progetti</span><small>9</small></a>
+          <a href="ia-locale.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.ia">AI Locale e MCP</span><small>AI</small></a>
+          <a href="contributi.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.contributi">Fork e contributi</span><small>OSS</small></a>
+          <a href="progetti-riservati.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.riservati">Progetti riservati</span><small>NDA</small></a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group>
+        <a href="infrastruttura.html" class="nav-link nav-group-link" data-i18n="nav.exp">Esperienza</a>
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-label="Mostra sottovoci" data-i18n-attr="aria-label:nav.openSub" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <a href="infrastruttura.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.sys">Sistemi e reti</span><small>IT</small></a>
+          <a href="stampa-3d.html" class="nav-sublink" role="menuitem"><span data-i18n="nav.stampa">Stampa 3D</span><small>CAD</small></a>
+        </div>
+      </div>
+      <a href="personale.html" class="nav-link" data-i18n="nav.personale">Personale</a>
       <a href="https://github.com/marcoand75" class="nav-link" data-i18n="nav.github" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -55,12 +72,12 @@
       <span class="hero-kicker">HTTP 404 · Not Found</span>
       <h1>404 · <span class="it">Pagina non trovata</span><span class="en">Page not found</span></h1>
       <p class="lead">
-        <span class="it">L'indirizzo non corrisponde a nessuna pagina di questo sito. Torna alla home o apri direttamente una delle sezioni principali qui sotto.</span>
-        <span class="en">This address does not match any page of the site. Go back home or open one of the main sections below.</span>
+        <span class="it">L'indirizzo non corrisponde a nessuna pagina di questo sito. Torna alla home o apri direttamente una delle aree principali qui sotto.</span>
+        <span class="en">This address does not match any page of the site. Go back home or open one of the main areas below.</span>
       </p>
       <div class="cta">
         <a class="btn primary" href="index.html" data-i18n="nf.home">Torna alla home</a>
-        <a class="btn ghost" href="progetti.html" data-i18n="nav.progetti">Progetti</a>
+        <a class="btn ghost" href="progetti.html" data-i18n="nav.progetti">Catalogo progetti</a>
       </div>
     </div>
     <div class="hero-face-wrap">
@@ -73,19 +90,19 @@
   <section class="wrap" style="padding-top:24px">
     <div class="link-grid">
       <a class="link-card" href="progetti.html">
-        <span><b data-i18n="nav.progetti">Progetti</b><br><span class="small"><span class="it">7 repository e siti dedicati</span><span class="en">7 repositories &amp; sites</span></span></span>
-        <span class="pill">→</span>
-      </a>
-      <a class="link-card" href="ia-locale.html">
-        <span><b data-i18n="nav.ia">AI Locale</b><br><span class="small"><span class="it">Pipeline ComfyUI, YOLOX e LLM</span><span class="en">ComfyUI, YOLOX &amp; LLM pipelines</span></span></span>
-        <span class="pill">→</span>
-      </a>
-      <a class="link-card" href="stampa-3d.html">
-        <span><b data-i18n="nav.stampa">Stampa 3D</b><br><span class="small"><span class="it">Roadmap hardware e stampanti</span><span class="en">Hardware roadmap &amp; printers</span></span></span>
+        <span><b data-i18n="nav.dev">Sviluppo</b><br><span class="small"><span class="it">9 repository pubblici, AI Locale &amp; OmniMCP</span><span class="en">9 public repos, Local AI &amp; OmniMCP</span></span></span>
         <span class="pill">→</span>
       </a>
       <a class="link-card" href="infrastruttura.html">
-        <span><b data-i18n="nav.sys">Sistemi e reti</b><br><span class="small"><span class="it">Topologia, AD, database e VPN</span><span class="en">Topology, AD, databases &amp; VPN</span></span></span>
+        <span><b data-i18n="nav.exp">Esperienza</b><br><span class="small"><span class="it">Sistemi e reti, Stampa 3D &amp; CAD</span><span class="en">Systems &amp; networks, 3D Printing &amp; CAD</span></span></span>
+        <span class="pill">→</span>
+      </a>
+      <a class="link-card" href="personale.html">
+        <span><b data-i18n="nav.personale">Personale</b><br><span class="small"><span class="it">Chi sono, competenze e passioni</span><span class="en">About me, skills &amp; hobbies</span></span></span>
+        <span class="pill">→</span>
+      </a>
+      <a class="link-card" href="contributi.html">
+        <span><b data-i18n="nav.contributi">Fork e contributi</b><br><span class="small"><span class="it">Derivazioni open source e upstream</span><span class="en">Open-source forks &amp; upstreams</span></span></span>
         <span class="pill">→</span>
       </a>
     </div>
