@@ -314,6 +314,28 @@ function initNav() {
   const menu = document.getElementById('navLinks');
   const langButton = document.getElementById('langBtn');
   const themeButton = document.getElementById('themeBtn');
+  const navGroups = [...document.querySelectorAll('[data-nav-group]')];
+
+  const closeGroups = (except = null) => {
+    navGroups.forEach((g) => {
+      if (g === except) return;
+      g.classList.remove('is-open');
+      g.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  navGroups.forEach((group) => {
+    const dropBtn = group.querySelector('.nav-drop-btn');
+    if (!dropBtn) return;
+    dropBtn.hidden = false;
+    dropBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const willOpen = !group.classList.contains('is-open');
+      closeGroups(willOpen ? group : null);
+      group.classList.toggle('is-open', willOpen);
+      dropBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
 
   if (menuButton && menu) {
     menuButton.hidden = false;
@@ -326,6 +348,7 @@ function initNav() {
       menuButton.setAttribute('title', t(open ? 'nav.closeMenu' : 'nav.openMenu', LANG));
       const iconPath = menuButton.querySelector('svg path');
       if (iconPath) iconPath.setAttribute('d', menuIconPath(open));
+      if (!open) closeGroups();
     };
 
     menuButton.addEventListener('click', () => {
@@ -337,14 +360,17 @@ function initNav() {
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !menu.classList.contains('open')) return;
-      setMenu(false);
-      menuButton.focus();
+      if (event.key !== 'Escape') return;
+      closeGroups();
+      if (menu.classList.contains('open')) {
+        setMenu(false);
+        menuButton.focus();
+      }
     });
 
     document.addEventListener('click', (event) => {
-      if (!menu.classList.contains('open')) return;
-      if (!event.target.closest('#site-header')) setMenu(false);
+      if (!event.target.closest('[data-nav-group]')) closeGroups();
+      if (menu.classList.contains('open') && !event.target.closest('#site-header')) setMenu(false);
     });
 
     const desktopQuery = window.matchMedia('(min-width: 981px)');
