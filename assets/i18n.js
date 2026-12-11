@@ -34,7 +34,7 @@ const DICT = {
     "progetti.meta": "I 9 progetti pubblici di Marco Andreacchio su GitHub: OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline e LLM Wiki.",
 
     "contributi.title": "Fork e contributi — Sviluppo — Marco Andreacchio",
-    "contributi.meta": "Fork e derivazioni open source di Marco Andreacchio: omnimcp, cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali.",
+    "contributi.meta": "Fork e derivazioni open source di Marco Andreacchio: omnimcp-engine, cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali.",
 
     "ia.title": "AI Locale e MCP — Sviluppo — Marco Andreacchio",
     "ia.meta": "AI locale e MCP: OmniMCP semantic router, ComfyUI, generazione immagini, training YOLOX, rilevamento in tempo reale e inferenza offline.",
@@ -110,7 +110,7 @@ const DICT = {
     "progetti.meta": "All 9 public projects by Marco Andreacchio on GitHub: OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline and LLM Wiki.",
 
     "contributi.title": "Forks and contributions — Development — Marco Andreacchio",
-    "contributi.meta": "Open-source forks and derivations by Marco Andreacchio: omnimcp, cpr-vcodex-steroids, freeink-sdk and steam-deck-tools, with their upstream repositories.",
+    "contributi.meta": "Open-source forks and derivations by Marco Andreacchio: omnimcp-engine, cpr-vcodex-steroids, freeink-sdk and steam-deck-tools, with their upstream repositories.",
 
     "ia.title": "Local AI & MCP — Development — Marco Andreacchio",
     "ia.meta": "Local AI and MCP: OmniMCP semantic router, ComfyUI, image generation, YOLOX training, real-time detection and offline inference.",
