@@ -31,7 +31,7 @@ const DICT = {
     "home.meta": "Hub personale di Marco Andreacchio (marcoand75): sviluppo software e AI locale (OmniMCP, Sparky-ESP32, AiLocalVoiceServer, Jeveration Studio), esperienza sistemi/hardware e profilo personale.",
 
     "progetti.title": "Progetti pubblici — Sviluppo — Marco Andreacchio",
-    "progetti.meta": "I 9 progetti pubblici di Marco Andreacchio su GitHub: OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline e LLM Wiki.",
+    "progetti.meta": "I 10 progetti pubblici di Marco Andreacchio su GitHub: MiniMax H3 Studio, OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline e LLM Wiki.",
 
     "contributi.title": "Fork e contributi — Sviluppo — Marco Andreacchio",
     "contributi.meta": "Fork e derivazioni open source di Marco Andreacchio: omnimcp-engine, cpr-vcodex-steroids, freeink-sdk e steam-deck-tools, con i progetti originali.",
@@ -107,7 +107,7 @@ const DICT = {
     "home.meta": "Personal hub of Marco Andreacchio (marcoand75): software development and local AI (OmniMCP, Sparky-ESP32, AiLocalVoiceServer, Jeveration Studio), systems/hardware experience and personal profile.",
 
     "progetti.title": "Public projects — Development — Marco Andreacchio",
-    "progetti.meta": "All 9 public projects by Marco Andreacchio on GitHub: OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline and LLM Wiki.",
+    "progetti.meta": "All 10 public projects by Marco Andreacchio on GitHub: MiniMax H3 Studio, OmniMCP Engine, OmniMCP-Studio, Jeveration Studio, Sparky-ESP32, AiLocalVoiceServer, QuickLaunch, Lego Mosaic Creator, AI Chatbot Offline and LLM Wiki.",
 
     "contributi.title": "Forks and contributions — Development — Marco Andreacchio",
     "contributi.meta": "Open-source forks and derivations by Marco Andreacchio: omnimcp-engine, cpr-vcodex-steroids, freeink-sdk and steam-deck-tools, with their upstream repositories.",
